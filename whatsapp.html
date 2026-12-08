@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WhatsApp · Diego</title>
+  <meta
+    name="description"
+    content="Elige el número de WhatsApp correcto para escribirle a Diego: Prepa 4 o cualquier otro lugar."
+  />
+  <meta name="theme-color" content="#09090E" />
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <link rel="stylesheet" href="./css/tokens.css" />
+  <link rel="stylesheet" href="./css/base.css" />
+  <style>
+    .wa-page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 48px 0 96px;
+    }
+
+    .wa-shell {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .wa-header {
+      position: relative;
+      background: var(--black-card);
+      border: 3px solid var(--snow);
+      border-radius: 22px 8px 24px 10px;
+      padding: clamp(24px, 4vw, 38px);
+      box-shadow: 9px 9px 0 var(--purple);
+      margin-bottom: 30px;
+    }
+
+    .wa-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--blue);
+      border: 2px solid var(--snow);
+      color: var(--snow);
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .wa-title {
+      margin: 0 0 10px;
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 5vw, 3.1rem);
+      line-height: 1.08;
+      font-weight: 800;
+    }
+
+    .wa-lead {
+      margin: 0;
+      color: var(--snow-soft);
+      font-size: 1.05rem;
+      max-width: 56ch;
+    }
+
+    .wa-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .wa-card {
+      position: relative;
+      background: var(--black-card);
+      border: 3px solid var(--blue-light);
+      border-radius: 18px 6px 20px 10px;
+      padding: 28px 24px;
+      box-shadow: 8px 8px 0 var(--blue);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transform: rotate(-0.8deg);
+      transition: transform 0.22s var(--ease-out);
+    }
+
+    .wa-card--other {
+      border-color: var(--purple-light);
+      box-shadow: 8px 8px 0 var(--purple);
+      transform: rotate(0.9deg);
+    }
+
+    .wa-card:hover {
+      transform: rotate(0deg) translateY(-4px);
+    }
+
+    .wa-card h2 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      line-height: 1.18;
+    }
+
+    .wa-card p {
+      margin: 0;
+      color: var(--snow-soft);
+      font-size: 0.98rem;
+      flex: 1;
+    }
+
+    .wa-number {
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--black-ink);
+      border: 2px dashed var(--blue-light);
+      font-family: var(--font-mono);
+      font-size: 0.96rem;
+      color: var(--snow);
+    }
+
+    .wa-card--other .wa-number {
+      border-color: var(--purple-light);
+    }
+
+    .wa-footer {
+      margin-top: 32px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    @media (max-width: 720px) {
+      .wa-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .wa-card,
+      .wa-card--other {
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas class="snow-canvas" id="snowCanvas" aria-hidden="true"></canvas>
+
+  <div class="floating-dock" role="navigation" aria-label="Control de nieve">
+    <button type="button" class="dock-btn dock-btn--snow" id="snowToggleBtn" aria-pressed="true">
+      ❄ Pausar nieve
+    </button>
+    <a href="./index.html" class="dock-btn">← Volver al cuaderno</a>
+  </div>
+
+  <main class="wa-page">
+    <div class="container wa-shell">
+      <header class="wa-header">
+        <span class="tape tape--top-left" aria-hidden="true"></span>
+        <span class="tape tape--purple tape--top-right" aria-hidden="true"></span>
+        <span class="wa-badge mono-tag">❄ CONTACTO DIRECTO · WHATSAPP</span>
+        <h1 class="wa-title">Escríbeme según de dónde vengas</h1>
+        <p class="wa-lead">
+          Tengo dos números distintos para mantener todo ordenado. Elige el botón que corresponda y se abrirá WhatsApp con un mensaje predeterminado avisando que vienes de mi página web principal.
+        </p>
+      </header>
+
+      <section class="wa-grid" aria-label="Opciones de WhatsApp de Diego">
+        <article class="wa-card">
+          <span class="tape tape--snow tape--center" aria-hidden="true"></span>
+          <span class="mono-tag" style="color: var(--blue-light);">OPCIÓN 01 · ESCUELA</span>
+          <h2>Si eres de Prepa 4</h2>
+          <p>
+            Usa este número si estudias o me conoces de la ENP Plantel 4 de la UNAM.
+          </p>
+          <div class="wa-number">+52 56 4283 4619</div>
+          <a
+            class="btn-cut btn-cut--blue"
+            data-wa-phone="525642834619"
+            data-wa-text="Hola Diego, vengo de tu página web principal (Prepa 4)."
+            href="#prepa4"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Abrir WhatsApp (Prepa 4) ↗
+          </a>
+        </article>
+
+        <article class="wa-card wa-card--other">
+          <span class="tape tape--purple tape--center" aria-hidden="true"></span>
+          <span class="mono-tag" style="color: var(--purple-light);">OPCIÓN 02 · GENERAL</span>
+          <h2>Si eres de cualquier otro lado</h2>
+          <p>
+            Usa este número si me conoces fuera de Prepa 4 o llegaste desde cualquier otro lugar.
+          </p>
+          <div class="wa-number">+52 56 5793 6516</div>
+          <a
+            class="btn-cut"
+            data-wa-phone="525657936516"
+            data-wa-text="Hola Diego, vengo de tu página web principal."
+            href="#general"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Abrir WhatsApp (General) ↗
+          </a>
+        </article>
+      </section>
+
+      <div class="wa-footer">
+        <a href="./calendar.html" class="btn-cut btn-cut--outline">❄ Ver mi calendario →</a>
+        <a href="./2026/index.html" class="btn-cut btn-cut--outline">Hasta Nunca 2026 →</a>
+      </div>
+    </div>
+  </main>
+
+  <script src="./js/snow.js" defer></script>
+  <script src="./js/whatsapp.js" defer></script>
+</body>
+</html>

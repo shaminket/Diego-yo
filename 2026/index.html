@@ -13,14 +13,21 @@
   <link rel="stylesheet" href="./css/hasta-nunca.css" />
 </head>
 <body>
+  <!-- Nieve invernal en toda la sección 2026 (galería y las 3 historias) -->
+  <canvas class="snow-canvas" id="snowCanvas" aria-hidden="true"></canvas>
+
   <header class="hn-bar">
     <div class="container hn-bar__inner">
       <a href="#top" class="hn-brand" id="brandHomeLink">
+        <span aria-hidden="true">❄</span>
         <span>HASTA NUNCA</span>
         <span class="hn-brand__year">2026</span>
       </a>
 
       <div class="hn-nav-actions">
+        <button type="button" class="hn-pill-btn" id="snowToggleBtn" aria-pressed="true">
+          ❄ Pausar nieve
+        </button>
         <button type="button" class="hn-pill-btn" id="backToGalleryTop" hidden>
           ← Galería
         </button>
@@ -35,8 +42,10 @@
     <!-- Vista 1: Portada tipo blog / galería con las 3 publicaciones -->
     <section class="gallery-view fade-in" id="galleryView" aria-label="Galería de historias Hasta Nunca 2026">
       <div class="container">
-        <div class="gallery-hero">
-          <span class="gallery-kicker mono">ARCHIVO PERSONAL · TRES HISTORIAS</span>
+        <div class="gallery-hero winter-card">
+          <span class="hn-tape hn-tape--left" aria-hidden="true"></span>
+          <span class="hn-tape hn-tape--right" aria-hidden="true"></span>
+          <span class="gallery-kicker mono">❄ DICIEMBRE · ARCHIVO PERSONAL · TRES HISTORIAS</span>
           <h1 class="gallery-title">HASTA NUNCA <span>2026</span></h1>
           <p class="gallery-premise">
             No todas las personas que forman parte de nuestra historia están destinadas a permanecer en ella.
@@ -46,21 +55,33 @@
           </p>
         </div>
 
+        <!-- Separador de papel recortado invernal -->
+        <div class="hn-snow-divider" aria-hidden="true">
+          <svg viewBox="0 0 1200 34" preserveAspectRatio="none">
+            <path d="M0,34 L0,16 L140,4 L300,22 L480,8 L660,24 L840,6 L1020,20 L1200,10 L1200,34 Z" fill="#142763"/>
+          </svg>
+        </div>
+
         <div class="covers-grid" id="coversGrid"></div>
 
         <div class="gallery-footnote">
           <p>
-            Este archivo existe para conservar momentos buenos, aprendizajes y despedidas con respeto — sin reclamos ni personajes inventados.
+            ❄ Este archivo invernal existe para conservar momentos buenos, aprendizajes y despedidas con respeto — sin reclamos ni personajes inventados.
           </p>
-          <a href="../index.html" class="hn-pill-btn">Volver a mi página personal →</a>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <a href="../whatsapp.html" class="hn-pill-btn">WhatsApp</a>
+            <a href="../calendar.html" class="hn-pill-btn">Calendario</a>
+            <a href="../index.html" class="hn-pill-btn hn-pill-btn--primary">Volver a mi página personal →</a>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Vista 2: Experiencia individual de diario -->
+    <!-- Vista 2: Experiencia individual de diario (con nieve activa) -->
     <article class="story-view" id="storyView" hidden aria-live="polite"></article>
   </main>
 
+  <script src="../js/snow.js" defer></script>
   <script src="./js/stories-data.js" defer></script>
   <script src="./js/hasta-nunca.js" defer></script>
 </body>
