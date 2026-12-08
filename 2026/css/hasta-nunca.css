@@ -1,0 +1,741 @@
+/* ==========================================================================
+   HASTA NUNCA 2026 — Archivo narrativo de recuerdos
+   Paleta fiel a la identidad personal de Diego: Negro, Azul, Morado y Blanco.
+   ========================================================================== */
+
+:root {
+  --hn-bg: #08080e;
+  --hn-surface: #11111c;
+  --hn-surface-2: #171728;
+  --hn-blue: #2457e5;
+  --hn-blue-deep: #142763;
+  --hn-blue-soft: #7aa6ff;
+  --hn-purple: #7a3df2;
+  --hn-purple-deep: #3d1885;
+  --hn-purple-soft: #bfa2ff;
+  --hn-ink: #f4f5fb;
+  --hn-muted: #b6bad3;
+  --hn-subtle: #7f85a6;
+  --hn-border: rgba(191, 162, 255, 0.22);
+  --hn-border-strong: rgba(191, 162, 255, 0.48);
+
+  --font-display: "SF Pro Display", "Avenir Next", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-body: "SF Pro Text", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-hand: "Marker Felt", "Noteworthy", "Bradley Hand", cursive;
+  --font-mono: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--hn-bg);
+  color: var(--hn-ink);
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background: var(--hn-bg);
+  color: var(--hn-ink);
+  line-height: 1.65;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  background: none;
+  border: 0;
+}
+
+:focus-visible {
+  outline: 3px solid var(--hn-purple-soft);
+  outline-offset: 3px;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.container {
+  width: 100%;
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 22px;
+}
+
+/* Top Bar — Discreta y elegante */
+.hn-bar {
+  position: sticky;
+  top: 0;
+  z-index: 120;
+  background: #08080e;
+  border-bottom: 1px solid var(--hn-border);
+}
+
+.hn-bar__inner {
+  min-height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.hn-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.02rem;
+  letter-spacing: -0.01em;
+}
+
+.hn-brand__year {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--hn-purple);
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+}
+
+.hn-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hn-pill-btn {
+  min-height: 42px;
+  padding: 8px 15px;
+  border-radius: 999px;
+  border: 1.5px solid var(--hn-border-strong);
+  background: var(--hn-surface);
+  color: var(--hn-ink);
+  font-size: 0.88rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: transform 0.2s var(--ease), background 0.2s ease, border-color 0.2s ease;
+}
+
+.hn-pill-btn:hover {
+  transform: translateY(-1px);
+  background: var(--hn-purple-deep);
+  border-color: var(--hn-purple-soft);
+}
+
+.hn-pill-btn--primary {
+  background: var(--hn-purple);
+  border-color: #ffffff;
+}
+
+.hn-pill-btn--primary:hover {
+  background: var(--hn-blue);
+}
+
+/* ==========================================================================
+   VISTA 1: GALERÍA / PORTADA EDITORIAL TIPO BLOG
+   ========================================================================== */
+.gallery-view {
+  padding: clamp(44px, 6vw, 76px) 0 clamp(72px, 8vw, 110px);
+}
+
+.gallery-view[hidden],
+.story-view[hidden] {
+  display: none;
+}
+
+.gallery-hero {
+  max-width: 780px;
+  margin-bottom: clamp(36px, 5vw, 56px);
+}
+
+.gallery-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--hn-blue-deep);
+  border: 1.5px solid var(--hn-blue-soft);
+  color: var(--hn-ink);
+  margin-bottom: 18px;
+}
+
+.gallery-title {
+  margin: 0 0 16px;
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 6vw, 4.25rem);
+  line-height: 1.03;
+  letter-spacing: -0.03em;
+  font-weight: 800;
+}
+
+.gallery-title span {
+  color: var(--hn-purple-soft);
+}
+
+.gallery-premise {
+  margin: 0 0 14px;
+  font-size: clamp(1.12rem, 2vw, 1.32rem);
+  color: var(--hn-ink);
+  font-weight: 500;
+  max-width: 56ch;
+}
+
+.gallery-sub {
+  margin: 0;
+  color: var(--hn-muted);
+  font-size: 1rem;
+  max-width: 58ch;
+}
+
+/* Grid de las 3 portadas tipo publicación de Instagram */
+.covers-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 26px;
+  align-items: stretch;
+}
+
+.cover-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  padding: 0;
+  border-radius: 20px;
+  background: var(--hn-surface);
+  border: 2px solid var(--hn-border);
+  overflow: hidden;
+  transition: transform 0.28s var(--ease), border-color 0.28s ease, box-shadow 0.28s var(--ease);
+  box-shadow: 0 16px 34px -18px rgba(0, 0, 0, 0.9);
+}
+
+.cover-card:hover,
+.cover-card:focus-visible {
+  transform: translateY(-7px);
+  border-color: var(--hn-purple-soft);
+  box-shadow: 8px 8px 0 var(--hn-purple);
+}
+
+.cover-card[data-theme="yolo"]:hover,
+.cover-card[data-theme="yolo"]:focus-visible {
+  border-color: var(--hn-blue-soft);
+  box-shadow: 8px 8px 0 var(--hn-blue);
+}
+
+.cover-card__media {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  width: 100%;
+  background: #0c0c15;
+  overflow: hidden;
+}
+
+.cover-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.45s var(--ease);
+}
+
+.cover-card:hover .cover-card__img {
+  transform: scale(1.035);
+}
+
+.cover-card__index {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: #08080e;
+  border: 1.5px solid var(--hn-purple-soft);
+  color: #ffffff;
+}
+
+.cover-card__body {
+  padding: 20px 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.cover-card__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--hn-blue-soft);
+}
+
+.cover-card__name {
+  margin: 2px 0 0;
+  font-family: var(--font-display);
+  font-size: 1.38rem;
+  line-height: 1.18;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.cover-card__teaser {
+  margin: 4px 0 12px;
+  font-size: 0.96rem;
+  color: var(--hn-muted);
+  flex: 1;
+}
+
+.cover-card__open {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--hn-purple-soft);
+  padding-top: 10px;
+  border-top: 1px dashed var(--hn-border);
+}
+
+.gallery-footnote {
+  margin-top: 44px;
+  padding: 22px 24px;
+  border-radius: 16px;
+  background: var(--hn-surface);
+  border: 1.5px dashed var(--hn-border-strong);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.gallery-footnote p {
+  margin: 0;
+  color: var(--hn-muted);
+  font-size: 0.96rem;
+}
+
+/* ==========================================================================
+   VISTA 2: EXPERIENCIA INDIVIDUAL DE DIARIO PERSONAL
+   ========================================================================== */
+.story-view {
+  padding-bottom: 84px;
+}
+
+/* Modificadores de atmósfera por historia (siempre dentro de negro/azul/morado) */
+.story-view[data-story="gelsy"] {
+  --accent-main: #7a3df2;
+  --accent-soft: #bfa2ff;
+  --accent-band: #142763;
+}
+
+.story-view[data-story="yolo"] {
+  --accent-main: #2457e5;
+  --accent-soft: #7aa6ff;
+  --accent-band: #101d47;
+}
+
+.story-view[data-story="luciana"] {
+  --accent-main: #5d2fd4;
+  --accent-soft: #cbb5ff;
+  --accent-band: #1a1038;
+}
+
+.story-hero {
+  padding: clamp(36px, 5vw, 64px) 0 48px;
+  border-bottom: 1px solid var(--hn-border);
+}
+
+.story-hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+  gap: clamp(28px, 4vw, 52px);
+  align-items: center;
+}
+
+.story-poster {
+  border-radius: 20px;
+  overflow: hidden;
+  border: 2px solid var(--accent-soft);
+  box-shadow: 10px 10px 0 var(--accent-main);
+  background: var(--hn-surface);
+}
+
+.story-poster img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.story-header-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.story-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.story-badge {
+  padding: 6px 13px;
+  border-radius: 999px;
+  background: var(--accent-band);
+  border: 1.5px solid var(--accent-soft);
+  color: #ffffff;
+}
+
+.story-name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 4.6vw, 3.5rem);
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  font-weight: 800;
+}
+
+.story-mood-note {
+  margin: 0;
+  color: var(--hn-muted);
+  font-size: 1.05rem;
+  max-width: 50ch;
+}
+
+/* Quote destacada en portada de diario */
+.memory-quote {
+  margin: 8px 0 0;
+  padding: 24px 26px;
+  border-radius: 18px;
+  background: var(--hn-surface-2);
+  border: 2px solid var(--accent-soft);
+  border-left: 6px solid var(--accent-main);
+}
+
+.memory-quote__label {
+  display: block;
+  color: var(--accent-soft);
+  margin-bottom: 8px;
+}
+
+.memory-quote__text {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  line-height: 1.2;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.memory-quote__note {
+  margin: 10px 0 0;
+  font-size: 0.94rem;
+  color: var(--hn-muted);
+}
+
+/* Capítulos narrativos */
+.story-chapters {
+  padding-top: 52px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.chapter-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.chapter-card {
+  position: relative;
+  padding: 28px;
+  border-radius: 20px;
+  background: var(--hn-surface);
+  border: 2px solid var(--hn-border);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.chapter-card--accent {
+  background: var(--accent-band);
+  border-color: var(--accent-soft);
+}
+
+.chapter-card--full {
+  grid-column: 1 / -1;
+}
+
+.chapter-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.chapter-kicker {
+  color: var(--accent-soft);
+}
+
+.chapter-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--hn-bg);
+  border: 1.5px solid var(--accent-soft);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.chapter-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.32rem, 2.4vw, 1.72rem);
+  line-height: 1.2;
+}
+
+.chapter-body {
+  margin: 0;
+  font-size: 1.03rem;
+  color: var(--hn-ink);
+}
+
+.chapter-body--muted {
+  color: var(--hn-muted);
+}
+
+/* Detalle visual cronológico / simbólico */
+.memory-stamp-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.memory-stamp {
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: var(--hn-bg);
+  border: 1.5px solid var(--accent-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.memory-stamp span {
+  color: var(--accent-soft);
+}
+
+.memory-stamp strong {
+  font-size: 1.05rem;
+  color: #ffffff;
+}
+
+/* Principio y final — Línea del tiempo interactiva */
+.arc-section {
+  padding: 30px;
+  border-radius: 22px;
+  background: var(--hn-surface);
+  border: 2px solid var(--hn-border-strong);
+}
+
+.arc-switch {
+  display: inline-flex;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--hn-bg);
+  border: 1.5px solid var(--hn-border);
+  gap: 4px;
+  margin: 14px 0 22px;
+}
+
+.arc-tab {
+  min-height: 40px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--hn-muted);
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.arc-tab.is-active {
+  background: var(--accent-main);
+  color: #ffffff;
+}
+
+.arc-panels {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.arc-box {
+  padding: 22px;
+  border-radius: 16px;
+  background: var(--hn-bg);
+  border: 2px solid var(--hn-border);
+  transition: border-color 0.2s ease, transform 0.2s var(--ease);
+}
+
+.arc-box.is-highlighted {
+  border-color: var(--accent-soft);
+  transform: translateY(-2px);
+}
+
+.arc-box__label {
+  display: inline-block;
+  margin-bottom: 10px;
+  color: var(--accent-soft);
+}
+
+.arc-box p {
+  margin: 0;
+  color: var(--hn-ink);
+  font-size: 1rem;
+}
+
+/* Despedida final */
+.farewell-box {
+  padding: clamp(28px, 4vw, 42px);
+  border-radius: 24px;
+  background: var(--accent-band);
+  border: 2px solid var(--accent-soft);
+  box-shadow: 8px 8px 0 var(--accent-main);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.farewell-box__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3vw, 2.15rem);
+  line-height: 1.15;
+}
+
+.farewell-box__text {
+  margin: 0;
+  font-size: 1.08rem;
+  color: #ffffff;
+  max-width: 66ch;
+}
+
+.farewell-box__sig {
+  margin: 4px 0 0;
+  font-family: var(--font-hand);
+  font-size: 1.2rem;
+  color: var(--accent-soft);
+}
+
+/* Navegación al cierre de cada historia */
+.story-footer-nav {
+  margin-top: 34px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 26px;
+  border-top: 1px dashed var(--hn-border-strong);
+}
+
+.other-stories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Animación suave de entrada */
+.fade-in {
+  animation: fadeSlide 0.45s var(--ease) both;
+}
+
+@keyframes fadeSlide {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive */
+@media (max-width: 960px) {
+  .covers-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .story-hero__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .story-poster {
+    max-width: 380px;
+  }
+}
+
+@media (max-width: 680px) {
+  .covers-grid,
+  .chapter-grid,
+  .arc-panels {
+    grid-template-columns: 1fr;
+  }
+
+  .hn-bar__inner {
+    flex-wrap: wrap;
+    padding: 10px 0;
+  }
+
+  .arc-section,
+  .chapter-card,
+  .farewell-box {
+    padding: 22px 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .fade-in,
+  .cover-card,
+  .cover-card__img {
+    animation: none !important;
+    transition: none !important;
+  }
+}

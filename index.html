@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Diego — No soy solamente lo que hago, soy todo lo que construyo</title>
+  <meta
+    name="description"
+    content="Un espacio personal para conocer a Diego: quién soy, qué pienso, mis recuerdos, las experiencias que me forman y las ideas que todavía quiero convertir en realidad."
+  />
+  <meta name="theme-color" content="#09090E" />
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+
+  <link rel="stylesheet" href="./css/tokens.css" />
+  <link rel="stylesheet" href="./css/base.css" />
+  <link rel="stylesheet" href="./css/sections.css" />
+  <link rel="stylesheet" href="./css/motion.css" />
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <!-- Indicador de progreso discreto -->
+  <div class="scroll-track" aria-hidden="true">
+    <div class="scroll-bar" id="scrollBar"></div>
+  </div>
+
+  <!-- Copos de nieve discretos -->
+  <canvas class="snow-canvas" id="snowCanvas" aria-hidden="true"></canvas>
+
+  <!-- Controles flotantes discretos (sin barra superior gigante) -->
+  <div class="floating-dock" role="navigation" aria-label="Accesos rápidos del cuaderno">
+    <button type="button" class="dock-btn dock-btn--snow" id="snowToggleBtn" aria-pressed="true">
+      ❄ Pausar nieve
+    </button>
+    <button type="button" class="dock-btn" id="openIndexBtn" aria-controls="indexDrawer">
+      ☰ Índice
+    </button>
+  </div>
+
+  <!-- Índice deslizable tipo cuaderno -->
+  <div class="index-drawer" id="indexDrawer" hidden role="dialog" aria-modal="true" aria-label="Índice del cuaderno de Diego">
+    <div class="index-sheet">
+      <div class="index-sheet__head">
+        <h2 class="index-sheet__title">Cuaderno de Diego</h2>
+        <button type="button" class="close-btn" id="closeIndexBtn" aria-label="Cerrar índice">×</button>
+      </div>
+      <ul class="index-list">
+        <li><a class="index-link" href="#portada"><span>Portada</span><span>01</span></a></li>
+        <li><a class="index-link" href="#detras-de-mi"><span>Lo que encontrarás detrás de mí</span><span>02</span></a></li>
+        <li><a class="index-link" href="#recuerdos"><span>Imágenes y videos</span><span>03</span></a></li>
+        <li><a class="index-link" href="./2026/index.html"><span>Hasta Nunca 2026</span><span>↗</span></a></li>
+        <li><a class="index-link" href="#persona"><span>La persona detrás de esta historia</span><span>04</span></a></li>
+        <li><a class="index-link" href="#liderazgo"><span>Liderar también es saber escuchar</span><span>05</span></a></li>
+        <li><a class="index-link" href="#cosas-claras"><span>Cuatro cosas claras</span><span>06</span></a></li>
+        <li><a class="index-link" href="#otras-voces"><span>Desde la perspectiva de otros</span><span>07</span></a></li>
+        <li><a class="index-link" href="#conectar"><span>Encuéntrame más allá de aquí</span><span>08</span></a></li>
+        <li><a class="index-link" href="#dudas"><span>Preguntas que quizá tengas</span><span>09</span></a></li>
+      </ul>
+    </div>
+  </div>
+
+  <main id="contenido">
+    <!-- 1. PORTADA -->
+    <section class="cover-section" id="portada">
+      <div class="container cover-canvas">
+        <div class="cover-notebook" data-anim="slide-left">
+          <span class="tape tape--top-left" aria-hidden="true"></span>
+          <span class="tape tape--purple tape--top-right" aria-hidden="true"></span>
+
+          <div class="cover-badge mono-tag">
+            <span class="spin-slow" aria-hidden="true">❄</span>
+            <span>CUADERNO PERSONAL · DIEGO</span>
+          </div>
+
+          <h1 class="cover-title">
+            No soy solamente lo que hago, soy todo lo que <span class="highlight-purple">construyo.</span>
+          </h1>
+
+          <p class="cover-subtitle">
+            Un espacio para conocer quién soy, qué pienso, los proyectos que construyo, las experiencias que me forman y las ideas que todavía quiero convertir en realidad.
+          </p>
+
+          <div class="cover-actions">
+            <a href="#detras-de-mi" class="btn-cut">Abrir el cuaderno ↓</a>
+            <a href="#recuerdos" class="btn-cut btn-cut--blue">Ver recuerdos →</a>
+          </div>
+        </div>
+
+        <div class="cover-collage">
+          <figure class="polaroid-slot" data-anim="slide-right">
+            <span class="tape tape--snow tape--center" aria-hidden="true"></span>
+            <div class="polaroid-frame polaroid-frame--photo">
+              <img
+                class="polaroid-photo"
+                src="./assets/7A1DC4B9-8E9F-4F2B-839F-5F993B33ADE7.jpeg"
+                alt="Árbol navideño iluminado con una estrella blanca brillante en diciembre"
+              />
+            </div>
+            <figcaption class="polaroid-caption">Diciembre · recuerdos e ideas</figcaption>
+          </figure>
+
+          <aside class="sticker-note" data-anim="tilt-in">
+            <span class="mono-tag">NOTA PEGADA</span>
+            <p>
+              Este espacio reúne diferentes partes de mi vida: quién soy, qué me gusta, qué pienso y algunas de las experiencias que han formado mi historia.
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Separador de papel recortado invernal -->
+    <div class="snow-divider" aria-hidden="true">
+      <svg viewBox="0 0 1200 42" preserveAspectRatio="none">
+        <path d="M0,42 L0,20 L120,6 L260,26 L420,10 L590,28 L760,8 L930,24 L1090,12 L1200,22 L1200,42 Z" fill="#0F1B42"/>
+      </svg>
+    </div>
+
+    <!-- 2. LO QUE ENCONTRARÁS DETRÁS DE MÍ + UNA HISTORIA SIN PERSONAJES + RAZONES -->
+    <section class="page-section page-section--blue-band" id="detras-de-mi">
+      <div class="container">
+        <div class="sec-head" data-anim="rise">
+          <div>
+            <span class="sec-stamp sec-stamp--purple mono-tag">02 · DETRÁS DE MÍ</span>
+            <h2 class="sec-title">Lo que encontrarás detrás de mí</h2>
+          </div>
+          <p class="sec-lead">
+            Este espacio reúne diferentes partes de mi vida: quién soy, qué me gusta, qué pienso y algunas de las experiencias que han formado mi historia.
+          </p>
+        </div>
+
+        <div class="story-collage">
+          <article class="paper-note" data-anim="slide-left">
+            <span class="tape tape--top-right" aria-hidden="true"></span>
+            <span class="mono-tag" style="color: var(--purple-deep);">SIN GUIONES</span>
+            <h3>Una historia sin personajes inventados</h3>
+            <p>
+              Aquí no encontrarás una versión construida para impresionar. Encontrarás partes de mi vida, mis intereses y mis experiencias, compartidas desde mi propia perspectiva y sin intentar aparentar ser alguien diferente.
+            </p>
+          </article>
+
+          <div class="reasons-stack" id="reasonsStack" data-anim="slide-right"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="snow-divider" aria-hidden="true">
+      <svg viewBox="0 0 1200 42" preserveAspectRatio="none">
+        <path d="M0,0 L1200,0 L1200,18 L1040,34 L860,12 L680,32 L490,10 L310,30 L140,14 L0,28 Z" fill="#0F1B42"/>
+      </svg>
+    </div>
+
+    <!-- 3. IMÁGENES Y VIDEOS (Tira horizontal tipo álbum de recortes) -->
+    <section class="page-section" id="recuerdos">
+      <div class="container">
+        <div class="sec-head" data-anim="rise">
+          <div>
+            <span class="sec-stamp mono-tag">03 · ÁLBUM DESLIZABLE</span>
+            <h2 class="sec-title">Imágenes y videos</h2>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:14px; align-items:flex-start;">
+            <p class="sec-lead">
+              Fotografías, recuerdos y momentos que cuentan partes de mi historia. Una forma de conocerme más allá de las palabras.
+            </p>
+            <div class="reel-controls">
+              <button type="button" class="reel-btn" id="reelPrev" aria-label="Deslizar álbum a la izquierda">←</button>
+              <button type="button" class="reel-btn" id="reelNext" aria-label="Deslizar álbum a la derecha">→</button>
+              <span class="mono-tag" style="color: var(--snow-muted);">Desliza hacia los lados</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="memory-reel" id="memoryReel" data-anim="tilt-in" tabindex="0" aria-label="Galería horizontal de recuerdos"></div>
+
+        <aside class="hn-feature" data-anim="rise" aria-label="Acceso especial a Hasta Nunca 2026">
+          <span class="tape tape--purple tape--top-left" aria-hidden="true"></span>
+          <div class="hn-feature__copy">
+            <span class="mono-tag hn-feature__kicker">ARCHIVO ESPECIAL · /2026</span>
+            <h3 class="hn-feature__title">HASTA NUNCA 2026</h3>
+            <p class="hn-feature__text">
+              Tres personas, tres historias y tres maneras diferentes de recordar. No todas las personas que forman parte de nuestra historia están destinadas a permanecer en ella.
+            </p>
+            <a href="./2026/index.html" class="btn-cut">Entrar a Hasta Nunca 2026 →</a>
+          </div>
+          <a href="./2026/index.html" class="hn-feature__fan" aria-label="Ver las tres portadas de Hasta Nunca 2026">
+            <img src="./assets/Gelsy.png" alt="Portada de Gelsy en Hasta Nunca 2026" class="hn-fan-img hn-fan-img--1" />
+            <img src="./assets/Yolo.png" alt="Portada de Yolo en Hasta Nunca 2026" class="hn-fan-img hn-fan-img--2" />
+            <img src="./assets/Luciana.png" alt="Portada de Luciana en Hasta Nunca 2026" class="hn-fan-img hn-fan-img--3" />
+          </a>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 4. LA PERSONA DETRÁS + FACETAS + UNA MIRADA A MI MUNDO -->
+    <section class="page-section page-section--purple-band" id="persona">
+      <div class="container">
+        <div class="sec-head" data-anim="rise">
+          <div>
+            <span class="sec-stamp mono-tag">04 · QUIÉN SOY</span>
+            <h2 class="sec-title">La persona detrás de esta historia</h2>
+          </div>
+          <p class="sec-lead">
+            Distintas facetas, contenido personal seleccionado y proyectos en su lugar justo: como complemento, no como el centro.
+          </p>
+        </div>
+
+        <div class="diego-grid">
+          <article class="bio-cutout" data-anim="slide-left">
+            <span class="tape tape--snow tape--top-left" aria-hidden="true"></span>
+            <span class="mono-tag" style="color: var(--blue-light);">SOY DIEGO</span>
+            <h3>Sin intentar construir una imagen perfecta</h3>
+            <p>
+              Soy Diego, una persona con distintas facetas, intereses, ideas y experiencias. Este espacio nació para compartir un poco de todo eso, sin intentar construir una imagen perfecta. Aquí encontrarás lo que decido mostrar de mí, contado desde mi propia perspectiva y sin personajes inventados.
+            </p>
+
+            <div class="world-drawer-box">
+              <button
+                type="button"
+                class="btn-cut btn-cut--blue"
+                id="worldToggleBtn"
+                aria-expanded="false"
+                aria-controls="worldRevealBox"
+              >
+                Abrir una mirada a mi mundo →
+              </button>
+
+              <div class="world-reveal" id="worldRevealBox" hidden>
+                <span class="mono-tag" style="color: var(--purple-light);">UNA MIRADA A MI MUNDO</span>
+                <p style="margin: 8px 0 0;">
+                  Un recorrido por algunos de mis recuerdos, gustos, experiencias y momentos. Pequeñas partes de mi vida que cuentan algo sobre mí.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <div class="facets-board" id="facetsBoard" data-anim="slide-right"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. LIDERAR TAMBIÉN ES SABER ESCUCHAR -->
+    <section class="page-section" id="liderazgo">
+      <div class="container">
+        <div class="sec-head" data-anim="rise">
+          <div>
+            <span class="sec-stamp sec-stamp--purple mono-tag">05 · EN EQUIPO</span>
+            <h2 class="sec-title">Liderar también es saber escuchar.</h2>
+          </div>
+          <p class="sec-lead">
+            Cinco formas en las que entiendo organizar, colaborar y seguir aprendiendo junto a otras personas.
+          </p>
+        </div>
+
+        <div class="leadership-board" data-anim="tilt-in">
+          <div class="leader-tabs" id="leaderTabs" role="tablist" aria-label="Principios de liderazgo de Diego"></div>
+
+          <article class="leader-stage" role="tabpanel" aria-live="polite">
+            <span class="tape tape--purple tape--top-right" aria-hidden="true"></span>
+            <span class="mono-tag leader-stage__tag" id="leaderTag"></span>
+            <h3 id="leaderTitle"></h3>
+            <p id="leaderText"></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. CUATRO COSAS CLARAS + PARA QUIENES MIRAN MÁS ALLÁ -->
+    <section class="page-section page-section--blue-band" id="cosas-claras">
+      <div class="container">
+        <div class="sec-head" data-anim="rise">
+          <div>
+            <span class="sec-stamp sec-stamp--purple mono-tag">06 · LÍMITES Y SENTIDO</span>
+            <h2 class="sec-title">Cuatro cosas claras desde el inicio</h2>
+          </div>
+          <p class="sec-lead">
+            Autenticidad, privacidad, evolución constante e identidad propia.
+          </p>
+        </div>
+
+        <div class="truths-grid" id="truthsGrid" data-anim="rise"></div>
+
+        <aside class="audience-banner" data-anim="slide-left">
+          <span class="tape tape--snow tape--top-right" aria-hidden="true"></span>
+          <span class="mono-tag">PARA QUIÉN ES ESTE ESPACIO</span>
+          <h3>Para quienes miran más allá</h3>
+          <p>
+            Para quienes sienten curiosidad por conocer a las personas más allá de lo que muestran en redes sociales y disfrutan descubrir historias, pensamientos y experiencias personales.
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 7. DESDE LA PERSPECTIVA DE OTROS (Video + Palabras de otros) -->
+    <section class="page-section" id="otras-voces">
+      <div class="container">
+        <div class="sec-head" data-anim="rise">
+          <div>
+            <span class="sec-stamp mono-tag">07 · OTRAS MIRADAS</span>
+            <h2 class="sec-title">Lo que otros dicen de mí</h2>
+          </div>
+          <p class="sec-lead">
+            Una perspectiva distinta sobre quién soy, a través de las palabras y experiencias de quienes me conocen y han coincidido conmigo.
+          </p>
+        </div>
+
+        <div class="voices-layout">
+          <article class="video-placeholder" data-anim="slide-left">
+            <span class="tape tape--purple tape--top-left" aria-hidden="true"></span>
+            <div class="video-screen">
+              <span class="play-badge" aria-hidden="true">▶</span>
+              <span class="mono-tag">ESPACIO RESERVADO PARA VIDEO</span>
+              <p style="margin:0; max-width:34ch; color:var(--snow-soft);">
+                Aquí irá el video con palabras y experiencias reales de quienes me conocen.
+              </p>
+            </div>
+          </article>
+
+          <div class="voices-notes" id="voicesNotes" data-anim="slide-right"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. ENCUÉNTRAME MÁS ALLÁ DE AQUÍ (5 pasos + espacios de contacto) -->
+    <section class="page-section page-section--purple-band" id="conectar">
+      <div class="container">
+        <div class="sec-head" data-anim="rise">
+          <div>
+            <span class="sec-stamp mono-tag">08 · EL RECORRIDO</span>
+            <h2 class="sec-title">Encuéntrame más allá de aquí</h2>
+          </div>
+          <p class="sec-lead">
+            Un mapa sencillo para recorrer este espacio a tu ritmo y conectar cuando quieras.
+          </p>
+        </div>
+
+        <ol class="steps-path" id="stepsPath" data-anim="rise"></ol>
+
+        <div class="connect-strip" data-anim="tilt-in">
+          <div>
+            <span class="mono-tag" style="color: var(--purple-light);">MEDIOS DE CONTACTO</span>
+            <p style="margin: 6px 0 0; color: var(--snow-soft);">
+              Espacios preparados para conectar tus redes sociales y canales reales cuando los agregues.
+            </p>
+          </div>
+          <div class="connect-slots">
+            <span class="channel-pill">Red social · Por agregar</span>
+            <span class="channel-pill">Contacto directo · Por agregar</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. PREGUNTAS QUE QUIZÁ TENGAS (10 dudas interactivas) -->
+    <section class="page-section" id="dudas">
+      <div class="container">
+        <div class="sec-head" data-anim="rise">
+          <div>
+            <span class="sec-stamp sec-stamp--purple mono-tag">09 · PEQUEÑAS DUDAS</span>
+            <h2 class="sec-title">Preguntas que quizá tengas</h2>
+          </div>
+          <p class="sec-lead">
+            Toca cualquiera para abrir la respuesta dentro del cuaderno.
+          </p>
+        </div>
+
+        <div class="faq-notebook" id="faqNotebook" data-anim="rise"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="winter-footer">
+    <div class="container footer-row">
+      <div>
+        <div class="footer-sig">❄ Diego</div>
+        <p class="footer-note">No soy solamente lo que hago, soy todo lo que construyo.</p>
+      </div>
+      <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
+        <a href="#portada" class="btn-cut btn-cut--outline">Volver arriba ↑</a>
+        <span class="mono-tag" style="color: var(--snow-muted);">DICIEMBRE · <span id="footerYear">2026</span></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./js/content.js" defer></script>
+  <script src="./js/snow.js" defer></script>
+  <script src="./js/interactions.js" defer></script>
+</body>
+</html>

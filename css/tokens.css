@@ -1,0 +1,46 @@
+/* ==========================================================================
+   TOKENS — Paleta sólida obligatoria: Negro, Azul, Morado y Blanco (nieve)
+   Cero degradados, cero efectos de cristal, cero colores externos.
+   ========================================================================== */
+
+:root {
+  /* Negros sólidos */
+  --black: #09090e;
+  --black-ink: #12121b;
+  --black-card: #171724;
+
+  /* Azules sólidos */
+  --blue: #2457e5;
+  --blue-deep: #152b6e;
+  --blue-ink: #0f1b42;
+  --blue-light: #6d9bff;
+
+  /* Morados sólidos */
+  --purple: #7a3df2;
+  --purple-deep: #481e9c;
+  --purple-ink: #221047;
+  --purple-light: #b999ff;
+
+  /* Blancos para contraste y nieve */
+  --snow: #ffffff;
+  --snow-soft: #eef0f9;
+  --snow-muted: #c2c6db;
+
+  /* Tipografía legible y con carácter */
+  --font-display: "SF Pro Display", "Avenir Next", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-body: "SF Pro Text", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-hand: "Marker Felt", "Noteworthy", "Bradley Hand", "Segoe Print", cursive;
+  --font-mono: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+
+  /* Bordes y recortes */
+  --border-w: 2px;
+  --radius-cut: 16px;
+  --radius-pill: 999px;
+
+  /* Espaciado */
+  --container: 1180px;
+  --space-sec: clamp(68px, 9vw, 120px);
+
+  /* Curvas */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}

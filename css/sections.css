@@ -1,0 +1,938 @@
+/* ==========================================================================
+   SECTIONS — Composiciones irregulares, collages, recortes e invierno
+   ========================================================================== */
+
+.page-section {
+  position: relative;
+  padding: var(--space-sec) 0;
+}
+
+.page-section--blue-band {
+  background: var(--blue-ink);
+}
+
+.page-section--purple-band {
+  background: var(--purple-ink);
+}
+
+/* 1. PORTADA — Experiencia inmediata de cuaderno (sin banner gigante) */
+.cover-section {
+  padding: clamp(44px, 6vw, 88px) 0 clamp(68px, 8vw, 110px);
+}
+
+.cover-canvas {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 44px;
+  align-items: center;
+}
+
+.cover-notebook {
+  position: relative;
+  background: var(--black-card);
+  border: 3px solid var(--snow);
+  border-radius: 22px 6px 26px 10px;
+  padding: clamp(28px, 4vw, 46px);
+  box-shadow: 10px 10px 0 var(--purple);
+  transform: rotate(-0.8deg);
+}
+
+.cover-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  background: var(--blue);
+  color: var(--snow);
+  border: 2px solid var(--snow);
+  border-radius: 999px;
+  font-weight: 700;
+  margin-bottom: 20px;
+  transform: rotate(1.2deg);
+}
+
+.cover-title {
+  margin: 0 0 18px;
+  font-family: var(--font-display);
+  font-size: clamp(2.3rem, 5.2vw, 3.9rem);
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  font-weight: 800;
+}
+
+.highlight-purple {
+  display: inline-block;
+  background: var(--purple);
+  color: var(--snow);
+  padding: 2px 12px 5px;
+  transform: rotate(-1.2deg);
+  border-radius: 6px;
+}
+
+.cover-subtitle {
+  margin: 0 0 28px;
+  font-size: 1.12rem;
+  color: var(--snow-soft);
+  max-width: 50ch;
+}
+
+.cover-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+/* Collage derecho de portada */
+.cover-collage {
+  position: relative;
+  min-height: 410px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+}
+
+.polaroid-slot {
+  position: relative;
+  background: var(--snow);
+  color: var(--black);
+  padding: 14px 14px 24px;
+  border: 3px solid var(--black);
+  box-shadow: 8px 8px 0 var(--blue);
+  transform: rotate(2.4deg);
+  transition: transform 0.25s var(--ease-out);
+}
+
+.polaroid-slot:hover {
+  transform: rotate(0.4deg) translateY(-4px);
+}
+
+.polaroid-frame {
+  aspect-ratio: 4 / 3;
+  background: var(--blue-ink);
+  border: 2px dashed var(--blue-light);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 18px;
+  color: var(--snow);
+  gap: 10px;
+}
+
+.polaroid-frame--photo {
+  aspect-ratio: 3 / 4;
+  max-height: 450px;
+  padding: 0;
+  border: 2px solid var(--black);
+  overflow: hidden;
+  background: var(--black);
+}
+
+.polaroid-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 12%;
+  display: block;
+}
+
+.polaroid-caption {
+  margin: 14px 0 0;
+  font-family: var(--font-hand);
+  font-size: 1.15rem;
+  color: var(--black);
+  text-align: center;
+}
+
+.sticker-note {
+  position: relative;
+  background: var(--purple);
+  color: var(--snow);
+  border: 3px solid var(--snow);
+  border-radius: 18px 18px 18px 4px;
+  padding: 18px 20px;
+  max-width: 340px;
+  align-self: flex-end;
+  transform: rotate(-2.5deg);
+  box-shadow: 6px 6px 0 var(--black-ink);
+}
+
+.sticker-note p {
+  margin: 6px 0 0;
+  font-size: 0.98rem;
+}
+
+/* 2. DETRÁS DE MÍ + HISTORIA SIN PERSONAJES + RAZONES */
+.story-collage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: 30px;
+  align-items: start;
+}
+
+.paper-note {
+  position: relative;
+  background: var(--snow);
+  color: var(--black);
+  border: 3px solid var(--black);
+  border-radius: 6px 24px 8px 22px;
+  padding: 30px 28px;
+  box-shadow: 9px 9px 0 var(--purple);
+  transform: rotate(-1.2deg);
+}
+
+.paper-note h3 {
+  margin: 8px 0 12px;
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  line-height: 1.15;
+}
+
+.paper-note p {
+  margin: 0;
+  font-size: 1.05rem;
+  color: var(--black-ink);
+}
+
+.reasons-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.reason-cutout {
+  position: relative;
+  padding: 22px 24px;
+  border: 2px solid var(--snow);
+  border-radius: 18px 4px 18px 14px;
+  background: var(--black-card);
+  box-shadow: 6px 6px 0 var(--blue);
+  transition: transform 0.22s var(--ease-out);
+}
+
+.reason-cutout:nth-child(2) {
+  background: var(--blue-deep);
+  box-shadow: 6px 6px 0 var(--purple);
+  transform: rotate(1.1deg);
+  margin-left: 18px;
+}
+
+.reason-cutout:nth-child(3) {
+  background: var(--purple-deep);
+  box-shadow: 6px 6px 0 var(--snow);
+  transform: rotate(-0.9deg);
+}
+
+.reason-cutout:hover {
+  transform: rotate(0deg) translateY(-3px);
+}
+
+.reason-cutout h3 {
+  margin: 6px 0 8px;
+  font-family: var(--font-display);
+  font-size: 1.32rem;
+}
+
+.reason-cutout p {
+  margin: 0;
+  color: var(--snow-soft);
+  font-size: 0.98rem;
+}
+
+/* 3. ÁLBUM HORIZONTAL DE RECUERDOS (rompe el flujo vertical) */
+.reel-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.reel-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  border: 2px solid var(--snow);
+  background: var(--black-card);
+  color: var(--snow);
+  font-size: 1.3rem;
+  font-weight: 700;
+  box-shadow: 4px 4px 0 var(--purple);
+  transition: transform 0.18s var(--ease-out), background 0.18s ease;
+}
+
+.reel-btn:hover {
+  transform: translate(-2px, -2px);
+  background: var(--purple);
+}
+
+.memory-reel {
+  display: flex;
+  gap: 24px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 20px 6px 28px;
+  scrollbar-color: var(--purple) var(--black-ink);
+}
+
+.memory-card {
+  position: relative;
+  flex: 0 0 min(330px, 82vw);
+  scroll-snap-align: start;
+  background: var(--snow);
+  color: var(--black);
+  border: 3px solid var(--black);
+  padding: 16px 16px 22px;
+  box-shadow: 8px 8px 0 var(--purple);
+  transition: transform 0.25s var(--ease-out);
+}
+
+.memory-card:nth-child(odd) {
+  transform: rotate(-1.6deg);
+}
+
+.memory-card:nth-child(even) {
+  transform: rotate(1.7deg);
+  box-shadow: 8px 8px 0 var(--blue);
+}
+
+.memory-card:hover {
+  transform: rotate(0deg) translateY(-5px);
+}
+
+.memory-frame {
+  aspect-ratio: 4 / 3;
+  background: var(--black-ink);
+  color: var(--snow);
+  border: 2px dashed var(--purple-light);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  text-align: center;
+  gap: 10px;
+}
+
+.memory-card:nth-child(even) .memory-frame {
+  background: var(--blue-deep);
+  border-color: var(--snow);
+}
+
+.memory-card h3 {
+  margin: 14px 0 6px;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+}
+
+.memory-card p {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--black-ink);
+}
+
+/* 4. LA PERSONA DETRÁS + FACETAS + UNA MIRADA A MI MUNDO (cajón lateral) */
+.diego-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 32px;
+  align-items: start;
+}
+
+.bio-cutout {
+  position: relative;
+  background: var(--black-card);
+  border: 3px solid var(--blue-light);
+  border-radius: 26px 8px 20px 8px;
+  padding: 32px;
+  box-shadow: 9px 9px 0 var(--blue);
+}
+
+.bio-cutout h3 {
+  margin: 10px 0 14px;
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  line-height: 1.15;
+}
+
+.bio-cutout p {
+  margin: 0 0 22px;
+  color: var(--snow-soft);
+  font-size: 1.06rem;
+}
+
+.world-drawer-box {
+  border-top: 2px dashed var(--purple-light);
+  padding-top: 20px;
+}
+
+.world-reveal {
+  margin-top: 16px;
+  padding: 18px 20px;
+  background: var(--purple-ink);
+  border: 2px solid var(--purple-light);
+  border-radius: 14px;
+}
+
+.world-reveal[hidden] {
+  display: none;
+}
+
+.facets-board {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.facet-card {
+  position: relative;
+  padding: 22px;
+  background: var(--black-ink);
+  border: 2px solid var(--purple-light);
+  border-radius: 14px;
+  box-shadow: 6px 6px 0 var(--purple-deep);
+}
+
+.facet-card:nth-child(2) {
+  transform: rotate(1deg);
+  border-color: var(--blue-light);
+  box-shadow: 6px 6px 0 var(--blue-deep);
+}
+
+.facet-card:nth-child(3) {
+  transform: rotate(-1deg);
+}
+
+.facet-card h3 {
+  margin: 6px 0 8px;
+  font-family: var(--font-display);
+  font-size: 1.28rem;
+}
+
+.facet-card p {
+  margin: 0;
+  color: var(--snow-muted);
+  font-size: 0.98rem;
+}
+
+/* 5. LIDERAR TAMBIÉN ES SABER ESCUCHAR (separadores de cuaderno) */
+.leadership-board {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: 24px;
+  align-items: stretch;
+}
+
+.leader-tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.leader-tab {
+  width: 100%;
+  min-height: 54px;
+  padding: 14px 18px;
+  text-align: left;
+  border: 2px solid var(--blue-light);
+  background: var(--black-card);
+  color: var(--snow-soft);
+  border-radius: 12px 4px 12px 12px;
+  font-weight: 700;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: transform 0.18s var(--ease-out), background 0.18s ease;
+}
+
+.leader-tab:hover {
+  transform: translateX(4px);
+}
+
+.leader-tab.is-active {
+  background: var(--purple);
+  color: var(--snow);
+  border-color: var(--snow);
+  box-shadow: 5px 5px 0 var(--black);
+  transform: translateX(6px);
+}
+
+.leader-stage {
+  position: relative;
+  background: var(--snow);
+  color: var(--black);
+  border: 3px solid var(--black);
+  border-radius: 8px 24px 12px 20px;
+  padding: 32px;
+  box-shadow: 10px 10px 0 var(--purple);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+}
+
+.leader-stage__tag {
+  color: var(--blue);
+  font-weight: 700;
+}
+
+.leader-stage h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  line-height: 1.15;
+}
+
+.leader-stage p {
+  margin: 0;
+  font-size: 1.1rem;
+  color: var(--black-ink);
+}
+
+/* 6. CUATRO COSAS CLARAS + PARA QUIÉN ES */
+.truths-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.truth-card {
+  position: relative;
+  padding: 26px;
+  background: var(--black-card);
+  border: 2px solid var(--snow);
+  border-radius: 16px 4px 16px 6px;
+  box-shadow: 6px 6px 0 var(--blue);
+  transition: transform 0.22s var(--ease-out);
+}
+
+.truth-card:nth-child(2),
+.truth-card:nth-child(3) {
+  box-shadow: 6px 6px 0 var(--purple);
+}
+
+.truth-card:nth-child(odd) {
+  transform: rotate(-0.8deg);
+}
+
+.truth-card:nth-child(even) {
+  transform: rotate(0.9deg);
+}
+
+.truth-card:hover {
+  transform: rotate(0deg) translateY(-3px);
+}
+
+.truth-card h3 {
+  margin: 8px 0 10px;
+  font-family: var(--font-display);
+  font-size: 1.38rem;
+}
+
+.truth-card p {
+  margin: 0;
+  color: var(--snow-soft);
+  font-size: 1rem;
+}
+
+.audience-banner {
+  position: relative;
+  margin-top: 34px;
+  padding: 28px 30px;
+  background: var(--purple);
+  color: var(--snow);
+  border: 3px solid var(--snow);
+  border-radius: 22px 8px 22px 8px;
+  box-shadow: 8px 8px 0 var(--blue);
+  transform: rotate(-0.6deg);
+}
+
+.audience-banner h3 {
+  margin: 6px 0 8px;
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+}
+
+.audience-banner p {
+  margin: 0;
+  font-size: 1.06rem;
+  max-width: 66ch;
+}
+
+/* 7. DESDE LA PERSPECTIVA DE OTROS (Video + Testimonios preparados) */
+.voices-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.video-placeholder {
+  position: relative;
+  background: var(--black-card);
+  border: 3px solid var(--snow);
+  border-radius: 18px;
+  padding: 24px;
+  box-shadow: 9px 9px 0 var(--blue);
+  transform: rotate(-1deg);
+}
+
+.video-screen {
+  aspect-ratio: 16 / 9;
+  background: var(--purple-ink);
+  border: 2px dashed var(--purple-light);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+  gap: 12px;
+}
+
+.play-badge {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: var(--purple);
+  border: 3px solid var(--snow);
+  display: grid;
+  place-items: center;
+  font-size: 1.3rem;
+}
+
+.voices-notes {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.voice-note {
+  position: relative;
+  background: var(--snow);
+  color: var(--black);
+  border: 3px solid var(--black);
+  border-radius: 16px 4px 16px 16px;
+  padding: 22px 24px;
+  box-shadow: 7px 7px 0 var(--purple);
+  transform: rotate(1deg);
+}
+
+.voice-note:nth-child(2) {
+  transform: rotate(-1.2deg);
+  box-shadow: 7px 7px 0 var(--blue);
+}
+
+.voice-note p {
+  margin: 8px 0 0;
+  font-size: 1rem;
+  color: var(--black-ink);
+}
+
+/* 8. RECORRIDO PARA CONECTAR (5 pasos + espacios de contacto) */
+.steps-path {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.step-card {
+  position: relative;
+  padding: 20px 18px;
+  background: var(--black-card);
+  border: 2px solid var(--blue-light);
+  border-radius: 16px;
+  box-shadow: 5px 5px 0 var(--purple);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.step-card:nth-child(even) {
+  transform: translateY(10px) rotate(1.2deg);
+  border-color: var(--purple-light);
+  box-shadow: 5px 5px 0 var(--blue);
+}
+
+.step-num {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--purple);
+  color: var(--snow);
+  font-family: var(--font-mono);
+  font-weight: 700;
+}
+
+.step-card h3 {
+  margin: 4px 0 0;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+}
+
+.step-card p {
+  margin: 0;
+  font-size: 0.94rem;
+  color: var(--snow-muted);
+}
+
+.connect-strip {
+  margin-top: 38px;
+  padding: 24px 26px;
+  background: var(--black-ink);
+  border: 2px dashed var(--snow);
+  border-radius: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.connect-slots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.channel-pill {
+  padding: 10px 16px;
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--purple-light);
+  background: var(--black-card);
+  font-weight: 600;
+  font-size: 0.94rem;
+}
+
+/* 9. LIBRETA DE PREGUNTAS (10 dudas desplegables) */
+.faq-notebook {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.faq-item {
+  background: var(--black-card);
+  border: 2px solid var(--blue-light);
+  border-radius: 14px;
+  box-shadow: 5px 5px 0 var(--purple-deep);
+  overflow: hidden;
+}
+
+.faq-trigger {
+  width: 100%;
+  min-height: 58px;
+  padding: 16px 20px;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.06rem;
+  color: var(--snow);
+}
+
+.faq-trigger:hover {
+  background: var(--blue-ink);
+}
+
+.faq-icon {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--purple);
+  display: grid;
+  place-items: center;
+  font-size: 1.1rem;
+  transition: transform 0.2s var(--ease-out);
+}
+
+.faq-item.is-open .faq-icon {
+  transform: rotate(45deg);
+  background: var(--blue);
+}
+
+.faq-body {
+  padding: 0 20px 18px;
+  color: var(--snow-soft);
+  font-size: 0.98rem;
+  border-top: 1px dashed var(--blue-deep);
+}
+
+.faq-body[hidden] {
+  display: none;
+}
+
+.faq-body p {
+  margin: 14px 0 0;
+}
+
+/* Footer Invernal */
+.winter-footer {
+  background: var(--black-ink);
+  border-top: 3px solid var(--purple);
+  padding: 42px 0 92px;
+}
+
+.footer-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.footer-sig {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.footer-note {
+  margin: 6px 0 0;
+  color: var(--snow-muted);
+  font-size: 0.96rem;
+}
+
+/* Acceso destacado a HASTA NUNCA 2026 dentro de la página principal */
+.hn-feature {
+  position: relative;
+  margin-top: 42px;
+  padding: 32px;
+  border-radius: 22px 8px 24px 10px;
+  background: var(--black-card);
+  border: 3px solid var(--purple-light);
+  box-shadow: 10px 10px 0 var(--blue);
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 28px;
+  align-items: center;
+}
+
+.hn-feature__kicker {
+  color: var(--purple-light);
+}
+
+.hn-feature__title {
+  margin: 8px 0 12px;
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+  line-height: 1.08;
+  font-weight: 800;
+}
+
+.hn-feature__text {
+  margin: 0 0 22px;
+  color: var(--snow-soft);
+  font-size: 1.02rem;
+  max-width: 48ch;
+}
+
+.hn-feature__fan {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 6px;
+}
+
+.hn-fan-img {
+  width: 34%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 3px solid var(--snow);
+  box-shadow: 5px 5px 0 var(--black);
+  transition: transform 0.25s var(--ease-out);
+}
+
+.hn-fan-img--1 {
+  transform: rotate(-6deg) translateX(14px);
+}
+
+.hn-fan-img--2 {
+  transform: translateY(-8px);
+  z-index: 2;
+  border-color: var(--purple-light);
+}
+
+.hn-fan-img--3 {
+  transform: rotate(6deg) translateX(-14px);
+}
+
+.hn-feature__fan:hover .hn-fan-img--1 {
+  transform: rotate(-9deg) translateX(6px);
+}
+
+.hn-feature__fan:hover .hn-fan-img--2 {
+  transform: translateY(-14px);
+}
+
+.hn-feature__fan:hover .hn-fan-img--3 {
+  transform: rotate(9deg) translateX(-6px);
+}
+
+/* ==========================================================================
+   RESPONSIVE — Celular, Tablet y Computadora
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .cover-canvas,
+  .story-collage,
+  .diego-grid,
+  .leadership-board,
+  .voices-layout,
+  .hn-feature {
+    grid-template-columns: 1fr;
+  }
+
+  .steps-path {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .step-card:nth-child(even) {
+    transform: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .truths-grid,
+  .faq-notebook,
+  .steps-path {
+    grid-template-columns: 1fr;
+  }
+
+  .cover-notebook,
+  .polaroid-slot,
+  .sticker-note,
+  .paper-note,
+  .reason-cutout,
+  .facet-card,
+  .truth-card,
+  .audience-banner,
+  .video-placeholder,
+  .voice-note {
+    transform: none;
+    margin-left: 0;
+  }
+
+  .floating-dock {
+    left: 14px;
+    right: 14px;
+    bottom: 14px;
+    justify-content: space-between;
+  }
+
+  .dock-btn {
+    flex: 1;
+    justify-content: center;
+  }
+}

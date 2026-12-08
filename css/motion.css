@@ -1,0 +1,86 @@
+/* ==========================================================================
+   MOTION — Entradas con deslizamiento, rotación sutil y movimiento reducido
+   ========================================================================== */
+
+[data-anim] {
+  opacity: 0;
+  transition:
+    opacity 0.6s var(--ease-out),
+    transform 0.65s var(--ease-out);
+  will-change: opacity, transform;
+}
+
+[data-anim="slide-left"] {
+  transform: translateX(-34px) rotate(-2deg);
+}
+
+[data-anim="slide-right"] {
+  transform: translateX(34px) rotate(2deg);
+}
+
+[data-anim="tilt-in"] {
+  transform: translateY(26px) rotate(-3deg);
+}
+
+[data-anim="rise"] {
+  transform: translateY(24px);
+}
+
+[data-anim].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Mantener inclinaciones de collage después de aparecer en escritorio */
+@media (min-width: 721px) {
+  .cover-notebook[data-anim].is-visible {
+    transform: rotate(-0.8deg);
+  }
+
+  .polaroid-slot[data-anim].is-visible {
+    transform: rotate(2.4deg);
+  }
+
+  .sticker-note[data-anim].is-visible {
+    transform: rotate(-2.5deg);
+  }
+
+  .paper-note[data-anim].is-visible {
+    transform: rotate(-1.2deg);
+  }
+
+  .video-placeholder[data-anim].is-visible {
+    transform: rotate(-1deg);
+  }
+}
+
+/* Giro suave para adornos de copo de nieve */
+.spin-slow {
+  animation: gentleSpin 18s linear infinite;
+}
+
+@keyframes gentleSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Respeta la preferencia de movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  [data-anim] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .spin-slow {
+    animation: none !important;
+  }
+
+  .snow-canvas {
+    display: none;
+  }
+}

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HASTA NUNCA 2026 — Archivo de recuerdos · Diego</title>
+  <meta
+    name="description"
+    content="HASTA NUNCA 2026: tres personas, tres historias y tres maneras diferentes de recordar. Un archivo personal de recuerdos, agradecimiento y despedida."
+  />
+  <meta name="theme-color" content="#08080E" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="stylesheet" href="./css/hasta-nunca.css" />
+</head>
+<body>
+  <header class="hn-bar">
+    <div class="container hn-bar__inner">
+      <a href="#top" class="hn-brand" id="brandHomeLink">
+        <span>HASTA NUNCA</span>
+        <span class="hn-brand__year">2026</span>
+      </a>
+
+      <div class="hn-nav-actions">
+        <button type="button" class="hn-pill-btn" id="backToGalleryTop" hidden>
+          ← Galería
+        </button>
+        <a href="../index.html" class="hn-pill-btn">
+          Cuaderno de Diego
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Vista 1: Portada tipo blog / galería con las 3 publicaciones -->
+    <section class="gallery-view fade-in" id="galleryView" aria-label="Galería de historias Hasta Nunca 2026">
+      <div class="container">
+        <div class="gallery-hero">
+          <span class="gallery-kicker mono">ARCHIVO PERSONAL · TRES HISTORIAS</span>
+          <h1 class="gallery-title">HASTA NUNCA <span>2026</span></h1>
+          <p class="gallery-premise">
+            No todas las personas que forman parte de nuestra historia están destinadas a permanecer en ella.
+          </p>
+          <p class="gallery-sub">
+            Tres personas, tres etapas que llegaron a su fin y tres maneras distintas de recordar. Toca cualquiera de las portadas para abrir su historia.
+          </p>
+        </div>
+
+        <div class="covers-grid" id="coversGrid"></div>
+
+        <div class="gallery-footnote">
+          <p>
+            Este archivo existe para conservar momentos buenos, aprendizajes y despedidas con respeto — sin reclamos ni personajes inventados.
+          </p>
+          <a href="../index.html" class="hn-pill-btn">Volver a mi página personal →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Vista 2: Experiencia individual de diario -->
+    <article class="story-view" id="storyView" hidden aria-live="polite"></article>
+  </main>
+
+  <script src="./js/stories-data.js" defer></script>
+  <script src="./js/hasta-nunca.js" defer></script>
+</body>
+</html>
