@@ -685,6 +685,137 @@
     );
   }
 
+  /* 13. Bucle persistente al final de index.html (recuerda cada visita en localStorage) */
+  const endLoopTrack = byId("endLoopTrack");
+  const endLoopTitle = byId("endLoopTitle");
+  const endLoopSub = byId("endLoopSub");
+
+  if (endLoopTrack && endLoopTitle && endLoopSub) {
+    const STORAGE_KEY = "diego_bottom_visits";
+    const clamp01 = (v) => Math.max(0, Math.min(1, v));
+    const mapRange = (v, a, b) => clamp01((v - a) / (b - a));
+
+    const getLoopCopy = (visit) => {
+      if (visit === 1) {
+        return {
+          title: "Llegaste al final, pero te aseguro que no la exploraste completa.",
+          sub: "Échale un segundo vistazo."
+        };
+      }
+      if (visit === 2) {
+        return {
+          title: "Otra vez aquí abajo… y todavía se te escaparon detalles.",
+          sub: "Hay partes que solo aparecen cuando dejas de correr. Vuelve a subir."
+        };
+      }
+      if (visit === 3) {
+        return {
+          title: "Tercera vuelta. Ya no es curiosidad, ya estás buscando secretos.",
+          sub: "Y sí, hay cosas escondidas donde menos las miras. Una más."
+        };
+      }
+      if (visit === 4) {
+        return {
+          title: "Cuatro veces en el fondo. A este paso conoces mi página mejor que yo.",
+          sub: "O tal vez sigues evitando tocar lo que sí deberías abrir."
+        };
+      }
+      if (visit === 5) {
+        return {
+          title: "Quinta vez. Oficialmente entraste al bucle.",
+          sub: "La página no se acaba… solo cambia la forma en que la miras."
+        };
+      }
+      if (visit === 6) {
+        return {
+          title: "¿Sigues bajando esperando un final distinto?",
+          sub: "El final nunca estuvo abajo. Estaba en lo que dejaste pasar arriba."
+        };
+      }
+      if (visit === 7) {
+        return {
+          title: "Siete vueltas después y sigues aquí.",
+          sub: "Ya no sé si estás explorando la página o evitando cerrar la pestaña."
+        };
+      }
+      return {
+        title: "Vuelta #" + visit + ". Esto ya es un récord personal.",
+        sub: "El navegador no olvida… y yo tampoco. Arriba otra vez."
+      };
+    };
+
+    let storedVisits = 0;
+    try {
+      storedVisits = Math.max(0, parseInt(window.localStorage.getItem(STORAGE_KEY) || "0", 10) || 0);
+    } catch (err) {
+      storedVisits = 0;
+    }
+
+    let currentVisit = storedVisits + 1;
+    let countedThisPass = false;
+    let loopTriggered = false;
+
+    const applyLoopCopy = (visitNum) => {
+      const copy = getLoopCopy(visitNum);
+      endLoopTitle.textContent = copy.title;
+      endLoopSub.textContent = copy.sub;
+    };
+
+    applyLoopCopy(currentVisit);
+
+    if (!reducedMotion) {
+      let loopTicking = false;
+
+      const updateEndLoop = () => {
+        loopTicking = false;
+        const rect = endLoopTrack.getBoundingClientRect();
+        const scrollable = Math.max(1, rect.height - window.innerHeight);
+        const p = clamp01(-rect.top / scrollable);
+
+        const wipe = mapRange(p, 0.0, 0.34);
+        const alpha = mapRange(p, 0.28, 0.56);
+        const y = (1 - alpha) * 26;
+
+        endLoopTrack.style.setProperty("--loop-wipe", wipe.toFixed(4));
+        endLoopTrack.style.setProperty("--loop-alpha", alpha.toFixed(4));
+        endLoopTrack.style.setProperty("--loop-y", y.toFixed(1) + "px");
+
+        if (p >= 0.55 && !countedThisPass) {
+          countedThisPass = true;
+          storedVisits = currentVisit;
+          try {
+            window.localStorage.setItem(STORAGE_KEY, String(storedVisits));
+          } catch (err) {
+            /* Ignorar si el navegador bloquea localStorage */
+          }
+        }
+
+        if (p >= 0.94 && !loopTriggered) {
+          loopTriggered = true;
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        if (p < 0.04 && (countedThisPass || loopTriggered)) {
+          countedThisPass = false;
+          loopTriggered = false;
+          currentVisit = storedVisits + 1;
+          applyLoopCopy(currentVisit);
+        }
+      };
+
+      const onLoopScroll = () => {
+        if (!loopTicking) {
+          loopTicking = true;
+          window.requestAnimationFrame(updateEndLoop);
+        }
+      };
+
+      window.addEventListener("scroll", onLoopScroll, { passive: true });
+      window.addEventListener("resize", onLoopScroll, { passive: true });
+      updateEndLoop();
+    }
+  }
+
   /* Current year */
   const yearEl = byId("footerYear");
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
