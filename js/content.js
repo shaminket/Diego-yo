@@ -24,75 +24,100 @@ window.DIEGO_CONTENT = {
 
   memorySlots: [
     {
-      type: "FOTOGRAFÍA",
-      label: "Espacio preparado #01",
-      title: "Un recuerdo que vale guardar",
-      note: "Espacio listo para agregar una fotografía real y la historia detrás del momento."
+      place: "Monumento a la Revolución",
+      src: "./assets/Monumento a la revolucion.jpeg",
+      fallbacks: [
+        "./assets/Monumento a la revolucion.jpg",
+        "./assets/Monumento a la revolucion.heic"
+      ],
+      href: ""
     },
     {
-      type: "VIDEO",
-      label: "Espacio preparado #02",
-      title: "Momento en movimiento",
-      note: "Espacio reservado para un clip personal o fragmento de una experiencia."
+      place: "Fórum Buenavista",
+      src: "./assets/Forum buena vista.jpeg",
+      fallbacks: [
+        "./assets/Forum buena vista.jpg",
+        "./assets/Forum buena vista.heic"
+      ],
+      href: ""
     },
     {
-      type: "FOTOGRAFÍA",
-      label: "Espacio preparado #03",
-      title: "Lugares y trayectos",
-      note: "Espacio listo para incorporar una imagen de algún sitio que forme parte de mi historia."
+      place: "Plaza Delta",
+      src: "./assets/Plaza delta .jpeg",
+      fallbacks: [
+        "./assets/Plaza delta .jpg",
+        "./assets/Plaza delta .heic"
+      ],
+      href: ""
     },
     {
-      type: "RECUERDO",
-      label: "Espacio preparado #04",
-      title: "Etapas y detalles",
-      note: "Espacio listo para sumar una fotografía, nota o recorte personal cuando decida compartirlo."
+      place: "Reforma 222",
+      src: "./assets/Reforma 222.jpeg",
+      fallbacks: [
+        "./assets/Reforma 222.jpg",
+        "./assets/Reforma 222.heic"
+      ],
+      href: ""
     }
   ],
 
-  facets: [
+  personaLines: [
     {
-      tag: "FACETA 01",
-      title: "Distintas facetas personales",
-      text: "La página reúne información sobre mis gustos, intereses, pensamientos, recuerdos y experiencias. Cada apartado representa una parte diferente de mi vida, sin limitar mi presentación a una sola actividad o descripción."
+      type: "quote",
+      text: "«No quiero conseguir algo extraordinario si para conseguirlo tengo que perder aquello que hace que valga la pena».",
+      author: "— Diego",
+      theme: "paper"
     },
     {
-      tag: "FACETA 02",
-      title: "Contenido personal seleccionado",
-      text: "Las fotografías, videos y textos corresponden a momentos, ideas o experiencias que decido compartir públicamente. El contenido puede actualizarse conforme cambian mis intereses y se incorporan nuevas etapas a mi historia."
+      type: "line",
+      text: "Hola, soy Diego.",
+      theme: "dark"
     },
     {
-      tag: "FACETA 03",
-      title: "Proyectos como parte secundaria",
-      text: "También encontrarás referencias a algunos proyectos y actividades que realizo. Su presencia complementa mi presentación personal, pero no sustituye el contenido sobre mis experiencias, preferencias y vida cotidiana."
+      type: "line",
+      text: "Soy la mejor y la peor persona que vas a conocer.",
+      theme: "blue"
+    },
+    {
+      type: "line",
+      text: "También soy la persona más contradictoria que encontrarás.",
+      theme: "purple"
+    },
+    {
+      type: "line",
+      text: "Amo a Apple, no por sus celulares, sino por su filosofía.",
+      theme: "dark"
+    },
+    {
+      type: "line",
+      text: "Aprendí del mejor: Juan Lombana.",
+      theme: "blue"
+    },
+    {
+      type: "line",
+      text: "Jamás me verás igual que al resto.",
+      theme: "purple"
+    },
+    {
+      type: "line",
+      text: "Así soy yo y, si no te gusta, puedes irte cuando quieras.",
+      theme: "dark"
+    },
+    {
+      type: "quote",
+      text: "«No quiero conseguir algo extraordinario si para conseguirlo tengo que perder aquello que hace que valga la pena».",
+      author: "— Diego",
+      theme: "paper"
     }
   ],
 
-  leadership: [
-    {
-      title: "Liderazgo colaborativo",
-      tag: "TRABAJO EN EQUIPO",
-      text: "Busco que cada integrante tenga voz y participación dentro del equipo."
-    },
-    {
-      title: "Organización de equipos",
-      tag: "CLARIDAD",
-      text: "Distribuyo responsabilidades procurando claridad sobre objetivos y tareas."
-    },
-    {
-      title: "Comunicación directa",
-      tag: "DIÁLOGO",
-      text: "Prefiero hablar con claridad, escuchar opiniones y resolver desacuerdos."
-    },
-    {
-      title: "Responsabilidad compartida",
-      tag: "RESULTADOS",
-      text: "Considero que los resultados también reflejan el trabajo de todo el equipo."
-    },
-    {
-      title: "Liderazgo en desarrollo",
-      tag: "APRENDIZAJE",
-      text: "Cada experiencia me permite aprender, corregir decisiones y mejorar mi manera de dirigir."
-    }
+  leadershipHearts: [
+    { text: "Siempre te escucharé primero.", color: "#6E35F3" },
+    { text: "Uniremos las ideas, sacando lo mejor de cada una.", color: "#2558E6" },
+    { text: "Todos trabajamos juntos.", color: "#441C94" },
+    { text: "Si alguien divide al equipo, ya no forma parte de él.", color: "#142763" },
+    { text: "No hay jerarquías: todos valemos lo mismo.", color: "#6E35F3" },
+    { text: "Nadie opina sin argumentos.", color: "#2558E6" }
   ],
 
   truths: [
@@ -120,12 +145,12 @@ window.DIEGO_CONTENT = {
 
   voicesSlots: [
     {
-      tag: "ESPACIO PARA PALABRAS REALES · #01",
-      text: "Espacio reservado para compartir la opinión o recuerdo de alguien que haya coincidido conmigo."
+      quote: "«Cualquier niño de tu edad está pensando en juegos; tú estás pensando en un negocio y lo lograrás como yo lo logré».",
+      author: "— Juan Lombana"
     },
     {
-      tag: "ESPACIO PARA PALABRAS REALES · #02",
-      text: "Espacio reservado para sumar otra perspectiva real de quienes forman parte de mi historia."
+      quote: "«Eres uno de los mejores estudiantes de la Justo Sierra; sigue adelante, lograrás todo lo que te propongas».",
+      author: "— Directora Eunice Reyes Martínez"
     }
   ],
 

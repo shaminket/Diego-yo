@@ -3,85 +3,134 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HASTA NUNCA 2026 — Archivo de recuerdos · Diego</title>
+  <title>2026 — Un año para recordar · Diego</title>
   <meta
     name="description"
-    content="HASTA NUNCA 2026: tres personas, tres historias y tres maneras diferentes de recordar. Un archivo personal de recuerdos, agradecimiento y despedida."
+    content="2026 — Un año para recordar. Archivo personal de recuerdos, video del año, momentos importantes y el cierre especial HASTA NUNCA."
   />
   <meta name="theme-color" content="#08080E" />
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
   <link rel="stylesheet" href="./css/hasta-nunca.css" />
 </head>
-<body>
-  <!-- Nieve invernal en toda la sección 2026 (galería y las 3 historias) -->
-  <canvas class="snow-canvas" id="snowCanvas" aria-hidden="true"></canvas>
-
-  <header class="hn-bar">
-    <div class="container hn-bar__inner">
-      <a href="#top" class="hn-brand" id="brandHomeLink">
-        <span aria-hidden="true">❄</span>
-        <span>HASTA NUNCA</span>
-        <span class="hn-brand__year">2026</span>
-      </a>
-
-      <div class="hn-nav-actions">
-        <button type="button" class="hn-pill-btn" id="snowToggleBtn" aria-pressed="true">
-          ❄ Pausar nieve
-        </button>
-        <button type="button" class="hn-pill-btn" id="backToGalleryTop" hidden>
-          ← Galería
-        </button>
-        <a href="../index.html" class="hn-pill-btn">
-          Cuaderno de Diego
-        </a>
-      </div>
-    </div>
-  </header>
+<body data-season="winter">
+  <!-- Indicador discreto de progreso -->
+  <div class="year-scroll-track" aria-hidden="true">
+    <div class="year-scroll-bar" id="yearScrollBar"></div>
+  </div>
 
   <main id="top">
-    <!-- Vista 1: Portada tipo blog / galería con las 3 publicaciones -->
-    <section class="gallery-view fade-in" id="galleryView" aria-label="Galería de historias Hasta Nunca 2026">
-      <div class="container">
-        <div class="gallery-hero winter-card">
-          <span class="hn-tape hn-tape--left" aria-hidden="true"></span>
-          <span class="hn-tape hn-tape--right" aria-hidden="true"></span>
-          <span class="gallery-kicker mono">❄ DICIEMBRE · ARCHIVO PERSONAL · TRES HISTORIAS</span>
-          <h1 class="gallery-title">HASTA NUNCA <span>2026</span></h1>
-          <p class="gallery-premise">
-            No todas las personas que forman parte de nuestra historia están destinadas a permanecer en ella.
-          </p>
-          <p class="gallery-sub">
-            Tres personas, tres etapas que llegaron a su fin y tres maneras distintas de recordar. Toca cualquiera de las portadas para abrir su historia.
-          </p>
-        </div>
-
-        <!-- Separador de papel recortado invernal -->
-        <div class="hn-snow-divider" aria-hidden="true">
-          <svg viewBox="0 0 1200 34" preserveAspectRatio="none">
-            <path d="M0,34 L0,16 L140,4 L300,22 L480,8 L660,24 L840,6 L1020,20 L1200,10 L1200,34 Z" fill="#142763"/>
-          </svg>
-        </div>
-
-        <div class="covers-grid" id="coversGrid"></div>
-
-        <div class="gallery-footnote">
-          <p>
-            ❄ Este archivo invernal existe para conservar momentos buenos, aprendizajes y despedidas con respeto — sin reclamos ni personajes inventados.
-          </p>
-          <div style="display:flex; gap:10px; flex-wrap:wrap;">
-            <a href="../whatsapp.html" class="hn-pill-btn">WhatsApp</a>
-            <a href="../calendar.html" class="hn-pill-btn">Calendario</a>
-            <a href="../index.html" class="hn-pill-btn hn-pill-btn--primary">Volver a mi página personal →</a>
+    <!-- VISTA PRINCIPAL DE 2026 (Portada -> Video -> Archivo/Línea del tiempo -> HASTA NUNCA) -->
+    <div class="year-experience" id="galleryView">
+      <!-- 1. PORTADA VISUAL DEL AÑO (Imagen oficial del botón 2026) -->
+      <section class="year-hero year-hero--banner fade-in" aria-label="2026 — Un año para recordar">
+        <div class="container">
+          <div class="year-hero-banner">
+            <img
+              src="../assets/Boton.png"
+              alt="2026 — Un año para recordar"
+              class="year-hero-banner__img"
+            />
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- Vista 2: Experiencia individual de diario (con nieve activa) -->
+      <!-- Transición por gravedad hacia el video -->
+      <div class="snow-divider drip-divider--to-dark" data-drip-fill="#261052" aria-hidden="true"></div>
+
+      <!-- 2. VIDEO PRINCIPAL YA PREPARADO (../assets/videos/2026%20resumen.mp4) -->
+      <section class="year-section" id="video-2026" aria-label="El video de 2026">
+        <div class="container">
+          <div class="year-sec-head">
+            <h2 class="year-sec-title">El video de 2026</h2>
+          </div>
+
+          <div class="video-showcase">
+            <span class="hn-tape hn-tape--left" aria-hidden="true"></span>
+            <span class="hn-tape hn-tape--right" aria-hidden="true"></span>
+
+            <div class="video-frame">
+              <video
+                id="yearSummaryVideo"
+                class="year-video"
+                controls
+                muted
+                loop
+                playsinline
+                preload="auto"
+                aria-label="Video resumen de 2026"
+              >
+                <source src="../assets/videos/2026%20resumen.mp4#t=2.8" type="video/mp4" />
+                Tu navegador no puede reproducir este video directamente.
+              </video>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Transición por gravedad hacia la línea del tiempo -->
+      <div class="snow-divider drip-divider--to-blue" data-drip-fill="#09090E" aria-hidden="true"></div>
+
+      <!-- 3. LÍNEA DEL TIEMPO Y RECUERDOS (ESPACIOS PREPARADOS SIN INVENTAR NADA) -->
+      <section class="year-section year-section--blue" id="archivo-2026" aria-label="Línea del tiempo y recuerdos de 2026">
+        <div class="container">
+          <div class="year-sec-head">
+            <h2 class="year-sec-title">Línea del tiempo y recuerdos</h2>
+          </div>
+
+          <div class="v-timeline" id="verticalTimeline" aria-label="Línea del tiempo vertical de 2026 mes por mes"></div>
+        </div>
+      </section>
+
+      <!-- Transición por gravedad hacia el cierre -->
+      <div class="snow-divider drip-divider--to-purple" data-drip-fill="#0F1B42" aria-hidden="true"></div>
+
+      <!-- 4. CIERRE DEL RECORRIDO: HASTA NUNCA -->
+      <section class="gallery-view gallery-view--purple" id="hasta-nunca" aria-label="Cierre del año: Hasta Nunca 2026">
+        <div class="container">
+          <div class="hn-header">
+            <h2 class="gallery-title">HASTA NUNCA <span>2026</span></h2>
+            <p class="hn-animated-sub" aria-label="Hasta nunca...">
+              Hasta nunca<span class="hn-dots" aria-hidden="true"><span>.</span><span>.</span><span>.</span></span>
+            </p>
+          </div>
+
+          <div class="covers-grid" id="coversGrid"></div>
+        </div>
+      </section>
+
+      <!-- 5. CIERRE INTERACTIVO CON SCROLL: PANTALLA BLANCA, CORAZÓN QUE SE ROMPE Y VOLVER AL PRESENTE -->
+      <section class="hn-finale-track" id="hastaNuncaFinale" aria-label="Hasta Nunca">
+        <div class="hn-finale-stage">
+          <div class="hn-finale-wipe" aria-hidden="true"></div>
+          <div class="hn-finale-content">
+            <div class="hn-heart-wrap" aria-hidden="true">
+              <svg class="hn-heart-svg" viewBox="0 0 120 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <g class="hn-heart-half hn-heart-half--left">
+                  <path
+                    d="M60 28 C52 10 10 12 10 44 C10 68 34 84 60 100 L63 84 L55 72 L65 56 L54 44 Z"
+                    fill="#7A3DF2"
+                  />
+                </g>
+                <g class="hn-heart-half hn-heart-half--right">
+                  <path
+                    d="M60 28 L54 44 L65 56 L55 72 L63 84 L60 100 C86 84 110 68 110 44 C110 12 68 10 60 28 Z"
+                    fill="#7A3DF2"
+                  />
+                </g>
+              </svg>
+            </div>
+            <h3 class="hn-finale-phrase">Hasta Nunca</h3>
+            <a href="../index.html" class="hn-return-btn" id="hnReturnBtn">Volver al presente</a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- VISTA INDIVIDUAL DE DIARIO PARA CADA UNA DE LAS 3 HISTORIAS -->
     <article class="story-view" id="storyView" hidden aria-live="polite"></article>
   </main>
 
-  <script src="../js/snow.js" defer></script>
+  <script src="./js/year-2026-data.js" defer></script>
   <script src="./js/stories-data.js" defer></script>
   <script src="./js/hasta-nunca.js" defer></script>
 </body>

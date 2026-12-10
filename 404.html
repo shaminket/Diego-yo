@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 · Diego</title>
+  <meta
+    name="description"
+    content="Te adelantaste al diseño o entraste a algo que todavía no existe."
+  />
+  <meta name="theme-color" content="#09090E" />
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <link rel="stylesheet" href="./css/tokens.css" />
+  <link rel="stylesheet" href="./css/base.css" />
+  <style>
+    .err-page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 64px 0;
+    }
+
+    .err-shell {
+      max-width: 780px;
+      margin: 0 auto;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .err-code {
+      margin: 0;
+      display: inline-block;
+      padding: 10px 28px;
+      border-radius: 22px 8px 24px 10px;
+      background: var(--purple);
+      border: 3px solid var(--snow);
+      box-shadow: 10px 10px 0 var(--blue);
+      font-family: var(--font-display);
+      font-size: clamp(4.2rem, 13vw, 7.6rem);
+      line-height: 0.95;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      color: var(--snow);
+      transform: rotate(-2deg);
+    }
+
+    .err-title {
+      margin: 8px 0 0;
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      font-weight: 800;
+      color: var(--snow);
+      max-width: 20ch;
+    }
+
+    .err-copy {
+      margin: 0;
+      color: var(--snow-soft);
+      font-size: clamp(1.04rem, 2vw, 1.22rem);
+      line-height: 1.6;
+      max-width: 48ch;
+    }
+
+    .err-hint {
+      margin: 14px 0 0;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--blue-light);
+      animation: errBounce 2s ease-in-out infinite;
+    }
+
+    @keyframes errBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(6px); }
+    }
+
+    /* Cierre con scroll: pantalla blanca y regreso automático a index.html */
+    .err-return-track {
+      position: relative;
+      height: 210vh;
+    }
+
+    .err-return-stage {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      width: 100%;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+    }
+
+    .err-return-wipe {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 160vmax;
+      height: 160vmax;
+      border-radius: 50%;
+      background: #ffffff;
+      transform: translate(-50%, -50%) scale(var(--err-wipe, 0));
+      will-change: transform;
+      z-index: 1;
+    }
+
+    .err-return-text {
+      position: relative;
+      z-index: 2;
+      margin: 0;
+      padding: 0 24px;
+      text-align: center;
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 6.2vw, 4rem);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      font-weight: 800;
+      color: #09090e;
+      opacity: var(--err-alpha, 0);
+      transform: translateY(var(--err-y, 24px));
+      will-change: transform, opacity;
+      text-decoration: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .err-hint {
+        animation: none;
+      }
+
+      .err-return-track {
+        height: auto;
+      }
+
+      .err-return-stage {
+        position: relative;
+        min-height: 60vh;
+        background: #ffffff;
+      }
+
+      .err-return-wipe {
+        display: none;
+      }
+
+      .err-return-text {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body data-season="winter">
+  <main>
+    <section class="err-page" aria-label="Página no encontrada">
+      <div class="container err-shell">
+        <p class="err-code" aria-hidden="true">404</p>
+        <h1 class="err-title">Te adelantaste al futuro (o te perdiste bonito).</h1>
+        <p class="err-copy">
+          Llegaste antes de que terminara de diseñar esta parte — o te metiste a algo que todavía ni existe. Tranqui, sigue bajando y fingimos que no pasó nada.
+        </p>
+        <p class="err-hint" aria-hidden="true">Desliza hacia abajo ↓</p>
+      </div>
+    </section>
+
+    <section class="err-return-track" id="errReturnTrack" aria-label="Volver al inicio">
+      <div class="err-return-stage">
+        <div class="err-return-wipe" aria-hidden="true"></div>
+        <a href="./index.html" class="err-return-text">De vuelta a donde sí hay algo…</a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const track = document.getElementById("errReturnTrack");
+      if (!track) return;
+
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reducedMotion) return;
+
+      const clamp01 = (v) => Math.max(0, Math.min(1, v));
+      const mapRange = (v, a, b) => clamp01((v - a) / (b - a));
+      let ticking = false;
+      let redirected = false;
+
+      const update = () => {
+        ticking = false;
+        const rect = track.getBoundingClientRect();
+        const scrollable = rect.height - window.innerHeight;
+        const p = scrollable > 0 ? clamp01(-rect.top / scrollable) : 0;
+
+        const wipe = mapRange(p, 0.0, 0.36);
+        const alpha = mapRange(p, 0.3, 0.58);
+        const y = (1 - alpha) * 24;
+
+        track.style.setProperty("--err-wipe", wipe.toFixed(4));
+        track.style.setProperty("--err-alpha", alpha.toFixed(4));
+        track.style.setProperty("--err-y", y.toFixed(1) + "px");
+
+        if (p >= 0.94 && !redirected) {
+          redirected = true;
+          window.location.href = "./index.html";
+        }
+      };
+
+      const onScroll = () => {
+        if (!ticking) {
+          ticking = true;
+          window.requestAnimationFrame(update);
+        }
+      };
+
+      window.addEventListener("scroll", onScroll, { passive: true });
+      window.addEventListener("resize", onScroll, { passive: true });
+      update();
+    })();
+  </script>
+</body>
+</html>
