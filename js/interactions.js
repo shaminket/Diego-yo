@@ -696,51 +696,12 @@
     const mapRange = (v, a, b) => clamp01((v - a) / (b - a));
 
     const getLoopCopy = (visit) => {
-      if (visit === 1) {
-        return {
-          title: "Llegaste al final, pero te aseguro que no la exploraste completa.",
-          sub: "Échale un segundo vistazo."
-        };
-      }
-      if (visit === 2) {
-        return {
-          title: "Otra vez aquí abajo… y todavía se te escaparon detalles.",
-          sub: "Hay partes que solo aparecen cuando dejas de correr. Vuelve a subir."
-        };
-      }
-      if (visit === 3) {
-        return {
-          title: "Tercera vuelta. Ya no es curiosidad, ya estás buscando secretos.",
-          sub: "Y sí, hay cosas escondidas donde menos las miras. Una más."
-        };
-      }
-      if (visit === 4) {
-        return {
-          title: "Cuatro veces en el fondo. A este paso conoces mi página mejor que yo.",
-          sub: "O tal vez sigues evitando tocar lo que sí deberías abrir."
-        };
-      }
-      if (visit === 5) {
-        return {
-          title: "Quinta vez. Oficialmente entraste al bucle.",
-          sub: "La página no se acaba… solo cambia la forma en que la miras."
-        };
-      }
-      if (visit === 6) {
-        return {
-          title: "¿Sigues bajando esperando un final distinto?",
-          sub: "El final nunca estuvo abajo. Estaba en lo que dejaste pasar arriba."
-        };
-      }
-      if (visit === 7) {
-        return {
-          title: "Siete vueltas después y sigues aquí.",
-          sub: "Ya no sé si estás explorando la página o evitando cerrar la pestaña."
-        };
+      if (window.DIEGO_LOOP_MESSAGES && typeof window.DIEGO_LOOP_MESSAGES.get === "function") {
+        return window.DIEGO_LOOP_MESSAGES.get(visit);
       }
       return {
-        title: "Vuelta #" + visit + ". Esto ya es un récord personal.",
-        sub: "El navegador no olvida… y yo tampoco. Arriba otra vez."
+        title: "Llegaste al final, pero te aseguro que no la exploraste completa.",
+        sub: "Échale un segundo vistazo."
       };
     };
 
