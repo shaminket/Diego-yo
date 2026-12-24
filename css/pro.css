@@ -280,7 +280,7 @@ button {
    HERO PROFESIONAL
    ========================================================================== */
 .hero {
-  padding: 44px 0 56px;
+  padding: 32px 0 32px;
   background:
     radial-gradient(640px 360px at 88% 8%, rgba(109, 63, 232, 0.09), transparent 70%),
     radial-gradient(520px 320px at 12% 0%, rgba(36, 79, 229, 0.08), transparent 70%),
@@ -382,8 +382,8 @@ button {
 }
 
 /* Sección independiente de contadores vivos animados */
-.section--metrics {
-  padding: 52px 0;
+.section.section--metrics {
+  padding: 28px 0 38px;
   background: var(--bg-page);
   border-top: 1px solid var(--border);
 }
@@ -917,65 +917,66 @@ button {
 }
 
 /* ==========================================================================
-   CONTACTO PROFESIONAL (SOLO INSTAGRAM, TIKTOK Y SHAMYNKET)
+   CONTACTO PROFESIONAL (TIKTOK · CONTACTO · INSTAGRAM)
    ========================================================================== */
 .contact-box {
-  background: linear-gradient(135deg, var(--bg-ice) 0%, var(--bg-lavender) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  background:
+    radial-gradient(460px 220px at 0% 50%, rgba(36, 79, 229, 0.08), transparent 70%),
+    radial-gradient(460px 220px at 100% 50%, rgba(109, 63, 232, 0.1), transparent 70%),
+    linear-gradient(135deg, var(--bg-ice) 0%, var(--bg-lavender) 100%);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-lg);
-  padding: 34px 24px;
-  text-align: center;
+  padding: 32px 22px;
+  box-shadow: var(--shadow-sm);
 }
 
 .contact-box__title {
-  margin: 0 0 10px;
-  font-size: clamp(1.6rem, 3.8vw, 2.2rem);
+  margin: 0;
+  font-size: clamp(1.85rem, 5.5vw, 3.6rem);
+  line-height: 1;
   font-weight: 800;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.04em;
   color: var(--ink-strong);
+  text-align: center;
 }
 
-.contact-box__desc {
-  margin: 0 auto 26px;
-  max-width: 52ch;
-  color: var(--ink-body);
-  font-size: 0.98rem;
-}
-
-.social-row {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 14px;
-}
-
-.social-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 13px 22px;
-  border-radius: var(--radius-pill);
+.contact-icon-btn {
+  flex: 0 0 auto;
+  width: 60px;
+  height: 60px;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
   background: #ffffff;
   border: 1.5px solid var(--border-strong);
   color: var(--ink-strong);
-  font-weight: 700;
-  font-size: 0.95rem;
   box-shadow: var(--shadow-sm);
-  transition: transform 0.22s var(--ease), border-color 0.2s ease, color 0.2s ease, box-shadow 0.22s var(--ease);
+  transition: transform 0.24s var(--ease), background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease, box-shadow 0.24s var(--ease);
 }
 
-.social-pill:hover {
-  transform: translateY(-2px);
-  border-color: var(--blue);
-  color: var(--blue);
-  box-shadow: var(--shadow-md);
+.contact-icon-btn svg {
+  width: 28px;
+  height: 28px;
 }
 
-.social-pill__handle {
-  font-family: var(--font-mono);
-  font-size: 0.82rem;
-  font-weight: 600;
-  color: var(--ink-muted);
+.contact-icon-btn--tiktok:hover {
+  transform: translateY(-4px) scale(1.04);
+  background: var(--ink-strong);
+  border-color: var(--ink-strong);
+  color: #ffffff;
+  box-shadow: 0 14px 28px rgba(17, 19, 31, 0.2);
+}
+
+.contact-icon-btn--instagram:hover {
+  transform: translateY(-4px) scale(1.04);
+  background: var(--purple);
+  border-color: var(--purple);
+  color: #ffffff;
+  box-shadow: 0 14px 28px rgba(109, 63, 232, 0.26);
 }
 
 /* ==========================================================================
@@ -1156,7 +1157,19 @@ button {
   }
 
   .contact-box {
-    padding: 48px 40px;
+    padding: 52px 56px;
+    gap: 28px;
+  }
+
+  .contact-icon-btn {
+    width: 78px;
+    height: 78px;
+    border-radius: 22px;
+  }
+
+  .contact-icon-btn svg {
+    width: 34px;
+    height: 34px;
   }
 
   .legal-card {
@@ -1193,7 +1206,7 @@ button {
   }
 
   .hero {
-    padding: 68px 0 76px;
+    padding: 44px 0 38px;
   }
 
   .hero__grid {
@@ -1213,7 +1226,11 @@ button {
 
 @media (min-width: 1024px) {
   .section {
-    padding: 84px 0;
+    padding: 64px 0;
+  }
+
+  .section.section--metrics {
+    padding: 32px 0 44px;
   }
 }
 
@@ -1230,7 +1247,7 @@ button {
 
   .btn,
   .project-card,
-  .social-pill {
+  .contact-icon-btn {
     transition: none;
   }
 }
