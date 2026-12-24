@@ -149,27 +149,34 @@ button {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-height: 68px;
+  min-height: 76px;
   gap: 16px;
 }
 
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 11px;
+  gap: 12px;
   font-weight: 800;
   color: var(--ink-strong);
   letter-spacing: -0.02em;
-  font-size: 1.02rem;
+  font-size: 1.12rem;
 }
 
 .brand__mark {
-  width: 40px;
-  height: 40px;
+  width: 56px;
+  height: 56px;
   object-fit: contain;
-  background: transparent;
-  filter: drop-shadow(0 4px 10px rgba(36, 79, 229, 0.2));
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
   flex-shrink: 0;
+  transition: transform 0.22s var(--ease);
+}
+
+.brand:hover .brand__mark {
+  transform: scale(1.06);
 }
 
 .nav-toggle {
