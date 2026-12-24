@@ -17,20 +17,23 @@
     }
   });
 
-  /* 2. Cálculo exacto de años transcurridos desde una fecha YYYY-MM-DD */
+  /* 2. Cálculo exacto de años transcurridos desde una fecha YYYY-MM-DD (cambia en el día exacto) */
   function yearsSince(isoDate) {
     const parts = (isoDate || "").split("-").map(Number);
     if (parts.length !== 3) return 0;
     const [y, m, d] = parts;
     const now = new Date();
-    let years = now.getFullYear() - y;
-    const monthDiff = now.getMonth() + 1 - m;
-    if (monthDiff < 0 || (monthDiff === 0 && now.getDate() < d)) {
+    const curY = now.getFullYear();
+    const curM = now.getMonth() + 1;
+    const curD = now.getDate();
+    let years = curY - y;
+    if (curM < m || (curM === m && curD < d)) {
       years -= 1;
     }
     return Math.max(0, years);
   }
 
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const dates = cfg.dates || {};
   const ageEl = document.getElementById("metricAge");
   const shamynketEl = document.getElementById("metricShamynket");
@@ -38,15 +41,74 @@
   const ageInlineEl = document.getElementById("aboutAgeInline");
   const yearEl = document.getElementById("footerYear");
 
-  const age = yearsSince(dates.birth || "2011-02-12");
-  const shamynketYears = yearsSince(dates.shamynketOrigin || "2021-05-20");
-  const aiYears = yearsSince(dates.aiDailyStart || "2022-11-30");
+  const metricBindings = [
+    { el: ageEl, iso: dates.birth || "2011-02-12" },
+    { el: shamynketEl, iso: dates.shamynketOrigin || "2021-05-20" },
+    { el: aiEl, iso: dates.aiDailyStart || "2022-11-30" }
+  ];
 
-  if (ageEl) ageEl.textContent = String(age);
-  if (shamynketEl) shamynketEl.textContent = String(shamynketYears);
-  if (aiEl) aiEl.textContent = String(aiYears);
-  if (ageInlineEl) ageInlineEl.textContent = String(age);
-  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+  function animateCounter(node, target) {
+    if (!node) return;
+    if (reducedMotion || target <= 0) {
+      node.textContent = String(target);
+      return;
+    }
+    const duration = 950;
+    const start = performance.now();
+    const step = (now) => {
+      const t = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - t, 3);
+      node.textContent = String(Math.round(eased * target));
+      if (t < 1) {
+        window.requestAnimationFrame(step);
+      } else {
+        node.textContent = String(target);
+      }
+    };
+    window.requestAnimationFrame(step);
+  }
+
+  function syncExactDates(animate) {
+    const age = yearsSince(dates.birth || "2011-02-12");
+    if (ageInlineEl) ageInlineEl.textContent = String(age);
+    if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+    metricBindings.forEach(({ el, iso }) => {
+      if (!el) return;
+      const val = yearsSince(iso);
+      el.dataset.countTarget = String(val);
+      if (animate) {
+        animateCounter(el, val);
+      } else {
+        el.textContent = String(val);
+      }
+    });
+  }
+
+  const metricsSection = document.getElementById("trayectoria");
+  if (metricsSection && !reducedMotion && "IntersectionObserver" in window) {
+    let hasAnimatedMetrics = false;
+    const metricsObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting && !hasAnimatedMetrics) {
+            hasAnimatedMetrics = true;
+            syncExactDates(true);
+            metricsObserver.disconnect();
+          }
+        });
+      },
+      { threshold: 0.25 }
+    );
+    metricsObserver.observe(metricsSection);
+  } else {
+    syncExactDates(false);
+  }
+
+  /* Verifica automáticamente si cambia el día estando la página abierta */
+  window.setInterval(() => {
+    syncExactDates(false);
+  }, 60 * 60 * 1000);
 
   /* 3. Modo Aniversario automático el 20 de mayo (o vista previa ?aniversario=1) */
   const anniversaryBar = document.getElementById("anniversaryBar");
@@ -87,7 +149,6 @@
 
   /* 5. Aparición sutil al hacer scroll */
   const revealNodes = document.querySelectorAll(".reveal");
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   if (reducedMotion || !("IntersectionObserver" in window)) {
     revealNodes.forEach((n) => n.classList.add("is-visible"));
