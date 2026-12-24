@@ -77,14 +77,14 @@
           <div class="hero__media">
             <figure class="hero__portrait-card" style="margin:0;">
               <img
-                src="./assets/y.jpeg"
-                alt="Retrato de Diego Periañez Hernández"
+                src="./assets/Juan%20lombana.jpg"
+                alt="Diego Periañez Hernández junto a Juan Lombana"
                 class="hero__portrait"
                 loading="eager"
               />
               <figcaption class="hero__caption">
                 <strong>Diego Periañez</strong>
-                <span>diego.shaminket.com</span>
+                <span>Con Juan Lombana</span>
               </figcaption>
             </figure>
           </div>
@@ -113,104 +113,78 @@
       </div>
     </section>
 
-    <!-- 2. PROYECTOS DEL ECOSISTEMA -->
+    <!-- 2. DOS ECOSISTEMAS PRINCIPALES (SIN REPETIR EL CATÁLOGO DE SHAMYNKET) -->
     <section class="section section--subtle" id="proyectos">
       <div class="container">
         <div class="section-head">
-          <span class="section-head__kicker">Portafolio real</span>
-          <h2 class="section-head__title">Proyectos que construyo</h2>
+          <span class="section-head__kicker">Dos ecosistemas</span>
+          <h2 class="section-head__title">ShaMynKet y Luchynk</h2>
           <p class="section-head__desc">
-            Cada iniciativa nace dentro de El Ecosistema ShaMynKet con identidad propia, arquitectura independiente y una necesidad concreta que resolver.
+            Mis iniciativas se dividen en dos ecosistemas con propósitos distintos: uno cerrado para productos propios y otro abierto pensado para clientes externos.
           </p>
         </div>
 
         <div class="projects-grid">
+          <!-- Ecosistema 1: ShaMynKet (Activo -> abre shaminket.com) -->
           <article class="project-card reveal">
-            <div class="project-card__cover project-card__cover--shamynket">
-              <span class="project-card__pill">Ecosistema principal</span>
-              <div>
-                <div class="project-card__wordmark">ShaMynKet</div>
-                <div class="project-card__domain">shaminket.com</div>
+            <a
+              href="#proyectos"
+              data-ext-link="shamynket"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="project-card__hit"
+              aria-label="Abrir El Ecosistema ShaMynKet en shaminket.com"
+            >
+              <div class="project-card__media">
+                <img
+                  src="./assets/shamynket-cover.jpg"
+                  alt="Portada oficial de El Ecosistema ShaMynKet"
+                  class="project-card__img"
+                  loading="eager"
+                />
+                <span class="project-card__status project-card__status--live">Ecosistema cerrado · Activo</span>
               </div>
-            </div>
-            <div class="project-card__body">
-              <h3 class="project-card__title">El Ecosistema ShaMynKet</h3>
-              <p class="project-card__desc">
-                La casa matriz independiente donde diseño, desarrollo y opero mis propios productos digitales desde mayo de 2021.
-              </p>
-              <div class="project-card__foot">
-                <span class="project-card__cat">Ecosistema</span>
-                <a href="#proyectos" data-ext-link="shamynket" target="_blank" rel="noopener noreferrer" class="project-card__link">
-                  Visitar sitio ↗
-                </a>
+              <div class="project-card__body">
+                <h3 class="project-card__title">El Ecosistema ShaMynKet</h3>
+                <p class="project-card__desc">
+                  Ecosistema privado donde nacen, se diseñan y operan exclusivamente mis propios productos digitales (web, educación y apps móviles). No es agencia ni toma encargos externos; combina proyectos gratuitos y monetizados.
+                </p>
+                <div class="project-card__foot">
+                  <span class="project-card__cat">Proyectos propios · shaminket.com</span>
+                  <span class="project-card__link">Visitar ecosistema ↗</span>
+                </div>
               </div>
-            </div>
+            </a>
           </article>
 
-          <article class="project-card reveal">
-            <div class="project-card__cover project-card__cover--encardomy">
-              <span class="project-card__pill">Educación</span>
-              <div>
-                <div class="project-card__wordmark">Encardomy</div>
-                <div class="project-card__domain">encardomy.shaminket.com</div>
+          <!-- Ecosistema 2: Luchynk (En desarrollo -> abre aviso interactivo) -->
+          <article class="project-card project-card--wip reveal" id="luchynkCard">
+            <button
+              type="button"
+              class="project-card__hit"
+              data-open-luchynk
+              aria-label="Ver estado de desarrollo de Luchynk"
+            >
+              <div class="project-card__media">
+                <img
+                  src="./assets/luchynk-cover.jpg"
+                  alt="Portada oficial de Luchynk"
+                  class="project-card__img"
+                  loading="eager"
+                />
+                <span class="project-card__status project-card__status--wip">Ecosistema abierto · En desarrollo</span>
               </div>
-            </div>
-            <div class="project-card__body">
-              <h3 class="project-card__title">Encardomy</h3>
-              <p class="project-card__desc">
-                Plataforma educativa enfocada en recursos claros, cursos prácticos y herramientas accesibles para estudiantes.
-              </p>
-              <div class="project-card__foot">
-                <span class="project-card__cat">Educación</span>
-                <a href="#proyectos" data-ext-link="encardomy" target="_blank" rel="noopener noreferrer" class="project-card__link">
-                  Visitar sitio ↗
-                </a>
+              <div class="project-card__body">
+                <h3 class="project-card__title">Luchynk</h3>
+                <p class="project-card__desc">
+                  La rama abierta dedicada a empresas, marcas y personas de todo el mundo que necesitan marketing desde cero, posicionamiento digital, SEO, sitios web a la medida y aplicaciones personalizadas.
+                </p>
+                <div class="project-card__foot">
+                  <span class="project-card__cat">Clientes externos · Próximamente</span>
+                  <span class="project-card__link project-card__link--muted">En desarrollo →</span>
+                </div>
               </div>
-            </div>
-          </article>
-
-          <article class="project-card reveal">
-            <div class="project-card__cover project-card__cover--rynk">
-              <span class="project-card__pill">App móvil Android</span>
-              <div>
-                <div class="project-card__wordmark">Rynk</div>
-                <div class="project-card__domain">rynk.shaminket.com</div>
-              </div>
-            </div>
-            <div class="project-card__body">
-              <h3 class="project-card__title">Rynk</h3>
-              <p class="project-card__desc">
-                Diario personal de recuerdos diseñado para conservar momentos con identidad visual propia y experiencia móvil cuidada.
-              </p>
-              <div class="project-card__foot">
-                <span class="project-card__cat">Vida personal</span>
-                <a href="#proyectos" data-ext-link="rynk" target="_blank" rel="noopener noreferrer" class="project-card__link">
-                  Visitar sitio ↗
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-card reveal">
-            <div class="project-card__cover project-card__cover--nytd">
-              <span class="project-card__pill">Aplicación web</span>
-              <div>
-                <div class="project-card__wordmark">Nytd</div>
-                <div class="project-card__domain">nytd.shaminket.com</div>
-              </div>
-            </div>
-            <div class="project-card__body">
-              <h3 class="project-card__title">Nytd</h3>
-              <p class="project-card__desc">
-                Aplicación web creada para organizar intercambios secretos de regalos de forma sencilla, rápida y sin fricción.
-              </p>
-              <div class="project-card__foot">
-                <span class="project-card__cat">Web app</span>
-                <a href="#proyectos" data-ext-link="nytd" target="_blank" rel="noopener noreferrer" class="project-card__link">
-                  Visitar sitio ↗
-                </a>
-              </div>
-            </div>
+            </button>
           </article>
         </div>
       </div>
@@ -298,7 +272,7 @@
               <strong>Diego Periañez Hernández (<span id="aboutAgeInline">15</span> años):</strong> creador digital independiente radicado en la <strong>Ciudad de México</strong>.
             </li>
             <li>
-              <strong>Fundador de El Ecosistema ShaMynKet:</strong> un ecosistema cerrado dedicado exclusivamente a diseñar, lanzar y evolucionar mis propios proyectos web y móviles.
+              <strong>Dos frentes claros:</strong> <strong>ShaMynKet</strong> como ecosistema cerrado para mis propios productos digitales, y <strong>Luchynk</strong> (en desarrollo) como ecosistema abierto para clientes externos.
             </li>
             <li>
               <strong>Práctica diaria con IA:</strong> desde el <strong>30 de noviembre de 2022</strong> trabajo cada día con herramientas de Inteligencia Artificial aplicadas a producto, código y estrategia.
@@ -406,6 +380,24 @@
       </nav>
     </div>
   </footer>
+
+  <!-- Modal limpio: Luchynk en desarrollo -->
+  <div class="pro-modal" id="luchynkModal" role="dialog" aria-modal="true" aria-labelledby="luchynkModalTitle" hidden>
+    <div class="pro-modal__backdrop" data-close-modal></div>
+    <div class="pro-modal__dialog">
+      <div class="pro-modal__top">
+        <span class="pro-modal__badge">En desarrollo</span>
+        <button type="button" class="pro-modal__close" data-close-modal aria-label="Cerrar aviso">×</button>
+      </div>
+      <h3 class="pro-modal__title" id="luchynkModalTitle">Luchynk está en desarrollo</h3>
+      <p class="pro-modal__text">
+        A diferencia de <strong>ShaMynKet</strong> (ecosistema cerrado exclusivo para mis proyectos propios), <strong>Luchynk</strong> será el ecosistema abierto dedicado a clientes externos: marketing desde cero, posicionamiento digital, SEO, sitios web a la medida y aplicaciones personalizadas. Muy pronto estará disponible.
+      </p>
+      <div class="pro-modal__actions">
+        <button type="button" class="btn btn--primary" data-close-modal>Entendido</button>
+      </div>
+    </div>
+  </div>
 
   <script src="./config/site-config.js" defer></script>
   <script src="./js/pro.js" defer></script>

@@ -509,64 +509,169 @@ button {
   border-color: var(--border-strong);
 }
 
-.project-card__cover {
-  aspect-ratio: 16 / 9;
-  padding: 22px;
+.project-card__hit {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  width: 100%;
+  height: 100%;
+  text-align: left;
+  padding: 0;
+}
+
+.project-card__media {
   position: relative;
+  aspect-ratio: 16 / 9;
   overflow: hidden;
+  background: var(--bg-subtle);
+  border-bottom: 1px solid var(--border);
 }
 
-.project-card__cover--shamynket {
-  background: linear-gradient(135deg, #244fe5 0%, #6d3fe8 100%);
-  color: #ffffff;
+.project-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.45s var(--ease), filter 0.35s ease;
 }
 
-.project-card__cover--encardomy {
-  background: linear-gradient(135deg, #eef3ff 0%, #dbe6ff 100%);
-  color: #11131f;
+.project-card:hover .project-card__img {
+  transform: scale(1.03);
 }
 
-.project-card__cover--rynk {
-  background: linear-gradient(135deg, #11131f 0%, #2a185c 100%);
-  color: #ffffff;
-}
-
-.project-card__cover--nytd {
-  background: linear-gradient(135deg, #f2eefc 0%, #e4dbfb 100%);
-  color: #11131f;
-}
-
-.project-card__pill {
-  align-self: flex-start;
-  padding: 5px 11px;
+.project-card__status {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  padding: 5px 12px;
   border-radius: var(--radius-pill);
-  font-size: 0.75rem;
+  font-size: 0.76rem;
   font-weight: 700;
-  letter-spacing: 0.02em;
-  background: rgba(255, 255, 255, 0.2);
-  color: inherit;
+  letter-spacing: 0.01em;
 }
 
-.project-card__cover--encardomy .project-card__pill,
-.project-card__cover--nytd .project-card__pill {
-  background: rgba(255, 255, 255, 0.82);
+.project-card__status--live {
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--blue-dark);
+  border: 1px solid rgba(36, 79, 229, 0.18);
+}
+
+.project-card__status--wip {
+  background: rgba(17, 19, 31, 0.86);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+/* Estado En desarrollo (desaturación inicial que cobra color al interactuar) */
+.project-card--wip {
+  opacity: 0.88;
+}
+
+.project-card--wip .project-card__img {
+  filter: grayscale(0.55);
+}
+
+.project-card--wip:hover,
+.project-card--wip:focus-within,
+.project-card--wip.is-active {
+  opacity: 1;
+}
+
+.project-card--wip:hover .project-card__img,
+.project-card--wip:focus-within .project-card__img,
+.project-card--wip.is-active .project-card__img {
+  filter: grayscale(0);
+}
+
+.project-card__link--muted {
+  color: var(--purple);
+}
+
+/* Modal limpio: Luchynk en desarrollo */
+.pro-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.pro-modal[hidden] {
+  display: none;
+}
+
+.pro-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(17, 19, 31, 0.48);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.pro-modal__dialog {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 480px;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 28px 26px;
+  box-shadow: 0 24px 60px rgba(17, 19, 31, 0.18);
+}
+
+.pro-modal__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.pro-modal__badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-lavender);
+  color: var(--purple-dark);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.pro-modal__close {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--bg-subtle);
+  color: var(--ink-strong);
+  font-size: 1.25rem;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+}
+
+.pro-modal__close:hover {
+  background: var(--bg-lavender);
+  color: var(--purple-dark);
+}
+
+.pro-modal__title {
+  margin: 0 0 10px;
+  font-size: 1.45rem;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
   color: var(--ink-strong);
 }
 
-.project-card__wordmark {
-  font-size: clamp(1.55rem, 3vw, 2rem);
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  line-height: 1.05;
+.pro-modal__text {
+  margin: 0 0 22px;
+  font-size: 0.96rem;
+  color: var(--ink-body);
 }
 
-.project-card__domain {
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  opacity: 0.82;
+.pro-modal__actions {
+  display: flex;
+  justify-content: flex-end;
 }
 
 .project-card__body {

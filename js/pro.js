@@ -105,4 +105,32 @@
     );
     revealNodes.forEach((n) => observer.observe(n));
   }
+
+  /* 6. Modal interactivo: Luchynk en desarrollo */
+  const luchynkModal = document.getElementById("luchynkModal");
+  const luchynkCard = document.getElementById("luchynkCard");
+  if (luchynkModal) {
+    const closeModal = () => {
+      luchynkModal.hidden = true;
+      document.body.style.overflow = "";
+    };
+
+    const openModal = () => {
+      if (luchynkCard) luchynkCard.classList.add("is-active");
+      luchynkModal.hidden = false;
+      document.body.style.overflow = "hidden";
+    };
+
+    document.querySelectorAll("[data-open-luchynk]").forEach((btn) => {
+      btn.addEventListener("click", openModal);
+    });
+
+    luchynkModal.querySelectorAll("[data-close-modal]").forEach((btn) => {
+      btn.addEventListener("click", closeModal);
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !luchynkModal.hidden) closeModal();
+    });
+  }
 })();
