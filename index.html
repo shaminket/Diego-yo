@@ -3,373 +3,411 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Diego — No soy solamente lo que hago, soy todo lo que construyo</title>
+  <title>Diego Periañez Hernández — Fundador de El Ecosistema ShaMynKet</title>
   <meta
     name="description"
-    content="Un espacio personal para conocer a Diego: quién soy, qué pienso, mis recuerdos, las experiencias que me forman y las ideas que todavía quiero convertir en realidad."
+    content="Sitio profesional de Diego Periañez Hernández, fundador de El Ecosistema ShaMynKet, creador de proyectos digitales independientes y usuario diario de Inteligencia Artificial desde noviembre de 2022."
   />
-  <meta name="theme-color" content="#09090E" />
+  <meta name="theme-color" content="#FFFFFF" />
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
-
-  <link rel="stylesheet" href="./css/tokens.css" />
-  <link rel="stylesheet" href="./css/base.css" />
-  <link rel="stylesheet" href="./css/sections.css" />
-  <link rel="stylesheet" href="./css/motion.css" />
-  <meta property="og:type" content="website" />
-  <meta property="og:locale" content="es_MX" />
-  <meta property="og:title" content="Diego — No soy solamente lo que hago, soy todo lo que construyo" />
-  <meta property="og:description" content="Un espacio personal para conocer a Diego: quién soy, qué pienso, mis recuerdos y las ideas que construyo." />
-  <meta property="og:image" content="https://diego.shaminket.com/assets/og-preview.jpg" />
-  <meta property="og:image:type" content="image/jpeg" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://diego.shaminket.com/assets/og-preview.jpg" />
+  <link rel="stylesheet" href="./css/pro.css" />
 </head>
-<body data-season="winter">
-  <a class="skip-link" href="#contenido">Saltar al contenido</a>
-
-  <!-- Indicador de progreso discreto -->
-  <div class="scroll-track" aria-hidden="true">
-    <div class="scroll-bar" id="scrollBar"></div>
+<body>
+  <!-- Modo Aniversario automático el 20 de mayo (previsualizable con ?aniversario=1) -->
+  <div class="anniversary-bar" id="anniversaryBar" role="status" hidden>
+    <div class="container anniversary-bar__inner">
+      <span class="anniversary-bar__badge">20 DE MAYO</span>
+      <span><strong>ShaMynKet está de fiesta.</strong> Celebramos un año más construyendo proyectos independientes.</span>
+      <a href="#proyectos" data-ext-link="shamynket" target="_blank" rel="noopener noreferrer" class="anniversary-bar__link">
+        Visitar shaminket.com →
+      </a>
+    </div>
   </div>
 
-  <main id="contenido">
-    <!-- 1. PORTADA -->
-    <section class="cover-section" id="portada">
-      <div class="container cover-canvas">
-        <div class="cover-notebook" data-anim="slide-left">
-          <span class="tape tape--top-left" aria-hidden="true"></span>
-          <span class="tape tape--purple tape--top-right" aria-hidden="true"></span>
+  <!-- Cabecera compacta -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a href="./index.html" class="brand" aria-label="Inicio — Diego Periañez Hernández">
+        <span class="brand__mark" aria-hidden="true">D</span>
+        <span>Diego Periañez</span>
+      </a>
 
-          <h1 class="cover-title">
-            No soy solamente lo que hago, soy todo lo que <span class="highlight-purple">construyo.</span>
-          </h1>
+      <button
+        type="button"
+        class="nav-toggle"
+        id="navToggle"
+        aria-label="Abrir menú de navegación"
+        aria-expanded="false"
+        aria-controls="siteNav"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        </svg>
+      </button>
 
-          <p class="cover-subtitle">
-            Un espacio para conocer quién soy, qué pienso, los proyectos que construyo, las experiencias que me forman y las ideas que todavía quiero convertir en realidad.
+      <nav class="site-nav" id="siteNav" aria-label="Navegación principal">
+        <a href="#proyectos" class="site-nav__link">Proyectos</a>
+        <a href="#criterio" class="site-nav__link">Cómo trabajo</a>
+        <a href="#sobre-mi" class="site-nav__link">Sobre mí</a>
+        <a href="#contacto" class="site-nav__cta">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. PORTADA PROFESIONAL -->
+    <section class="hero" id="inicio">
+      <div class="container">
+        <div class="hero__grid">
+          <div>
+            <span class="eyebrow">
+              <span class="eyebrow__dot" aria-hidden="true"></span>
+              Fundador de El Ecosistema ShaMynKet · Ciudad de México
+            </span>
+            <h1 class="hero__title">Diego Periañez Hernández</h1>
+            <p class="hero__lead">
+              Creo proyectos digitales independientes —web, educación y aplicaciones móviles— con foco en claridad, diseño útil y ejecución real. <strong>Usuario diario de Inteligencia Artificial desde el 30 de noviembre de 2022.</strong>
+            </p>
+            <div class="hero__actions">
+              <a href="#proyectos" class="btn btn--primary">Explorar proyectos</a>
+              <a href="#contacto" class="btn btn--secondary">Conectar en redes</a>
+            </div>
+          </div>
+
+          <div class="hero__media">
+            <figure class="hero__portrait-card" style="margin:0;">
+              <img
+                src="./assets/y.jpeg"
+                alt="Retrato de Diego Periañez Hernández"
+                class="hero__portrait"
+                loading="eager"
+              />
+              <figcaption class="hero__caption">
+                <strong>Diego Periañez</strong>
+                <span>diego.shaminket.com</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <!-- Contadores vivos auto-actualizables -->
+        <div class="metrics-strip" aria-label="Indicadores en vivo de trayectoria">
+          <article class="metric-card">
+            <div class="metric-card__value"><span id="metricAge">15</span> años</div>
+            <div class="metric-card__label">Edad actual</div>
+            <div class="metric-card__meta">Desde el 12 de febrero de 2011</div>
+          </article>
+
+          <article class="metric-card">
+            <div class="metric-card__value"><span id="metricShamynket">5</span> años</div>
+            <div class="metric-card__label">Construyendo ShaMynKet</div>
+            <div class="metric-card__meta">Origen: 20 de mayo de 2021</div>
+          </article>
+
+          <article class="metric-card">
+            <div class="metric-card__value"><span id="metricAi">4</span> años</div>
+            <div class="metric-card__label">Trabajo diario con IA</div>
+            <div class="metric-card__meta">Desde el 30 de noviembre de 2022</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. PROYECTOS DEL ECOSISTEMA -->
+    <section class="section section--subtle" id="proyectos">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-head__kicker">Portafolio real</span>
+          <h2 class="section-head__title">Proyectos que construyo</h2>
+          <p class="section-head__desc">
+            Cada iniciativa nace dentro de El Ecosistema ShaMynKet con identidad propia, arquitectura independiente y una necesidad concreta que resolver.
           </p>
         </div>
 
-        <div class="cover-collage">
-          <figure class="polaroid-slot" data-anim="slide-right">
-            <span class="tape tape--snow tape--center" aria-hidden="true"></span>
-            <a href="./2026/index.html" class="polaroid-link" aria-label="Abrir 2026 — Un año para recordar">
-              <div class="polaroid-frame polaroid-frame--photo">
-                <img
-                  class="polaroid-photo"
-                  src="./assets/Y.jpeg"
-                  alt="Instante actual en la portada de Diego"
-                />
+        <div class="projects-grid">
+          <article class="project-card reveal">
+            <div class="project-card__cover project-card__cover--shamynket">
+              <span class="project-card__pill">Ecosistema principal</span>
+              <div>
+                <div class="project-card__wordmark">ShaMynKet</div>
+                <div class="project-card__domain">shaminket.com</div>
               </div>
+            </div>
+            <div class="project-card__body">
+              <h3 class="project-card__title">El Ecosistema ShaMynKet</h3>
+              <p class="project-card__desc">
+                La casa matriz independiente donde diseño, desarrollo y opero mis propios productos digitales desde mayo de 2021.
+              </p>
+              <div class="project-card__foot">
+                <span class="project-card__cat">Ecosistema</span>
+                <a href="#proyectos" data-ext-link="shamynket" target="_blank" rel="noopener noreferrer" class="project-card__link">
+                  Visitar sitio ↗
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card reveal">
+            <div class="project-card__cover project-card__cover--encardomy">
+              <span class="project-card__pill">Educación</span>
+              <div>
+                <div class="project-card__wordmark">Encardomy</div>
+                <div class="project-card__domain">encardomy.shaminket.com</div>
+              </div>
+            </div>
+            <div class="project-card__body">
+              <h3 class="project-card__title">Encardomy</h3>
+              <p class="project-card__desc">
+                Plataforma educativa enfocada en recursos claros, cursos prácticos y herramientas accesibles para estudiantes.
+              </p>
+              <div class="project-card__foot">
+                <span class="project-card__cat">Educación</span>
+                <a href="#proyectos" data-ext-link="encardomy" target="_blank" rel="noopener noreferrer" class="project-card__link">
+                  Visitar sitio ↗
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card reveal">
+            <div class="project-card__cover project-card__cover--rynk">
+              <span class="project-card__pill">App móvil Android</span>
+              <div>
+                <div class="project-card__wordmark">Rynk</div>
+                <div class="project-card__domain">rynk.shaminket.com</div>
+              </div>
+            </div>
+            <div class="project-card__body">
+              <h3 class="project-card__title">Rynk</h3>
+              <p class="project-card__desc">
+                Diario personal de recuerdos diseñado para conservar momentos con identidad visual propia y experiencia móvil cuidada.
+              </p>
+              <div class="project-card__foot">
+                <span class="project-card__cat">Vida personal</span>
+                <a href="#proyectos" data-ext-link="rynk" target="_blank" rel="noopener noreferrer" class="project-card__link">
+                  Visitar sitio ↗
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card reveal">
+            <div class="project-card__cover project-card__cover--nytd">
+              <span class="project-card__pill">Aplicación web</span>
+              <div>
+                <div class="project-card__wordmark">Nytd</div>
+                <div class="project-card__domain">nytd.shaminket.com</div>
+              </div>
+            </div>
+            <div class="project-card__body">
+              <h3 class="project-card__title">Nytd</h3>
+              <p class="project-card__desc">
+                Aplicación web creada para organizar intercambios secretos de regalos de forma sencilla, rápida y sin fricción.
+              </p>
+              <div class="project-card__foot">
+                <span class="project-card__cat">Web app</span>
+                <a href="#proyectos" data-ext-link="nytd" target="_blank" rel="noopener noreferrer" class="project-card__link">
+                  Visitar sitio ↗
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. CÓMO TRABAJO -->
+    <section class="section" id="criterio">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-head__kicker">Forma de trabajar</span>
+          <h2 class="section-head__title">Criterio, claridad y ejecución</h2>
+          <p class="section-head__desc">
+            Cuatro principios que guían cada producto, interfaz y decisión técnica que tomo.
+          </p>
+        </div>
+
+        <div class="principles-grid">
+          <article class="principle-card reveal">
+            <div class="principle-card__icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <path d="M4 6h16M4 12h10M4 18h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              </svg>
+            </div>
+            <h3 class="principle-card__title">Sencillo de lejos, sólido de cerca</h3>
+            <p class="principle-card__text">
+              Priorizo jerarquía visual limpia, navegación directa y cero relleno. La complejidad técnica debe resolver problemas, no complicar al usuario.
+            </p>
+          </article>
+
+          <article class="principle-card reveal">
+            <div class="principle-card__icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2L12 3z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <h3 class="principle-card__title">IA integrada en el flujo real</h3>
+            <p class="principle-card__text">
+              Uso Inteligencia Artificial todos los días desde el 30 de noviembre de 2022 para acelerar prototipado, desarrollo, análisis y mejora continua.
+            </p>
+          </article>
+
+          <article class="principle-card reveal">
+            <div class="principle-card__icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <rect x="4" y="4" width="7" height="7" rx="2" stroke="currentColor" stroke-width="2" />
+                <rect x="13" y="4" width="7" height="7" rx="2" stroke="currentColor" stroke-width="2" />
+                <rect x="4" y="13" width="7" height="7" rx="2" stroke="currentColor" stroke-width="2" />
+                <rect x="13" y="13" width="7" height="7" rx="2" stroke="currentColor" stroke-width="2" />
+              </svg>
+            </div>
+            <h3 class="principle-card__title">Identidades separadas, misma calidad</h3>
+            <p class="principle-card__text">
+              Cada proyecto de ShaMynKet tiene su propia paleta y propósito —sin mezclar gustos personales con las necesidades comerciales de cada marca.
+            </p>
+          </article>
+
+          <article class="principle-card reveal">
+            <div class="principle-card__icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="2" />
+                <path d="M12 8v4l2.8 2" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              </svg>
+            </div>
+            <h3 class="principle-card__title">Ambición con criterio</h3>
+            <p class="principle-card__text">
+              «No quiero conseguir algo extraordinario si para conseguirlo tengo que perder aquello que hace que valga la pena.» Construir con propósito importa más que correr sin rumbo.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SOBRE MÍ (BLOQUE HUMANO CLARO Y DIRECTO) -->
+    <section class="section section--subtle" id="sobre-mi">
+      <div class="container">
+        <div class="section-head section-head--center">
+          <span class="section-head__kicker">Quién está detrás</span>
+          <h2 class="section-head__title">Sobre Diego</h2>
+          <div class="section-head__accent" aria-hidden="true"></div>
+        </div>
+
+        <div class="about-grid">
+          <ul class="about-list reveal">
+            <li>
+              <strong>Diego Periañez Hernández (<span id="aboutAgeInline">15</span> años):</strong> creador digital independiente radicado en la <strong>Ciudad de México</strong>.
+            </li>
+            <li>
+              <strong>Fundador de El Ecosistema ShaMynKet:</strong> un ecosistema cerrado dedicado exclusivamente a diseñar, lanzar y evolucionar mis propios proyectos web y móviles.
+            </li>
+            <li>
+              <strong>Práctica diaria con IA:</strong> desde el <strong>30 de noviembre de 2022</strong> trabajo cada día con herramientas de Inteligencia Artificial aplicadas a producto, código y estrategia.
+            </li>
+            <li>
+              <strong>Enfoque multidisciplinario:</strong> combino estructura de negocio, diseño de interfaces mobile-first y desarrollo práctico para llevar ideas de concepto a producto publicado.
+            </li>
+            <li>
+              <strong>Transparencia ante todo:</strong> prefiero mostrar proyectos terminados y criterios claros antes que promesas infladas o lenguaje corporativo vacío.
+            </li>
+          </ul>
+
+          <aside class="timeline-card reveal" aria-label="Hitos clave">
+            <h3 class="timeline-card__title">Trayectoria en fechas</h3>
+            <ul class="milestones">
+              <li>
+                <span class="milestones__year">2021</span>
+                <span class="milestones__text"><strong>20 de mayo:</strong> nace ShaMynKet como base para mis primeros proyectos digitales.</span>
+              </li>
+              <li>
+                <span class="milestones__year">2022</span>
+                <span class="milestones__text"><strong>30 de noviembre:</strong> inicio de uso diario de Inteligencia Artificial en flujos de creación y desarrollo.</span>
+              </li>
+              <li>
+                <span class="milestones__year">Actual</span>
+                <span class="milestones__text"><strong>Ecosistema activo:</strong> Encardomy, Rynk, Nytd y nuevas plataformas en evolución bajo <strong>shaminket.com</strong>.</span>
+              </li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. CONTACTO PROFESIONAL (SOLO INSTAGRAM Y TIKTOK) -->
+    <section class="section" id="contacto">
+      <div class="container">
+        <div class="contact-box reveal">
+          <span class="section-head__kicker">Canales oficiales</span>
+          <h2 class="contact-box__title">Conectemos</h2>
+          <p class="contact-box__desc">
+            Para conocer mis avances, proyectos publicados o iniciar una conversación profesional, puedes encontrarme en mis canales oficiales.
+          </p>
+
+          <div class="social-row">
+            <a
+              href="#contacto"
+              data-ext-link="instagram"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-pill"
+              aria-label="Instagram de Diego (@shaminket2)"
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="2" />
+                <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2" />
+                <circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" />
+              </svg>
+              <span>Instagram</span>
+              <span class="social-pill__handle">@shaminket2</span>
             </a>
-            <figcaption class="polaroid-caption">
-              <a
-                class="polaroid-quote-link"
-                data-wiki-ref="Octavio_Paz#Obras"
-                href="#portada"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Ver bibliografía de Octavio Paz"
-              >
-                <span class="polaroid-quote">“Hay instantes que estallan y son astros.”</span>
-                <span class="polaroid-author">— Octavio Paz</span>
-              </a>
-            </figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
 
-    <!-- Transición por gravedad hacia la sección 2 -->
-    <div class="snow-divider drip-divider--to-ephemeral" data-drip-fill="#09090E" aria-hidden="true"></div>
-
-    <!-- 2. 2026 — UN AÑO PARA RECORDAR -->
-    <section class="page-section page-section--ephemeral" id="recuerdo-2026" aria-label="2026 — Un año para recordar">
-      <div class="container">
-        <a href="./2026/index.html" class="ephemeral-banner-link" data-anim="tilt-in" aria-label="Abrir 2026 — Un año para recordar">
-          <img
-            src="./assets/Boton.png"
-            alt="2026 — Un año para recordar"
-            class="ephemeral-banner-img"
-          />
-        </a>
-      </div>
-    </section>
-
-    <!-- Transición por gravedad hacia la sección 3 -->
-    <div class="snow-divider drip-divider--to-blue" data-drip-fill="#261052" aria-hidden="true"></div>
-
-    <!-- 3. LO QUE ENCONTRARÁS DETRÁS DE MÍ + UNA HISTORIA SIN PERSONAJES + RAZONES -->
-    <section class="page-section page-section--blue-band page-section--story-deck" id="detras-de-mi">
-      <div class="story-scroll-track" id="storyScrollTrack">
-        <div class="story-sticky-stage">
-          <div class="container">
-            <div class="sec-head sec-head--compact" data-anim="rise">
-              <h2 class="sec-title">Lo que encontrarás detrás de mí</h2>
-            </div>
-
-            <div class="story-collage">
-              <article class="paper-note" data-anim="slide-left">
-                <span class="tape tape--top-right" aria-hidden="true"></span>
-                <h3>Una historia sin personajes inventados</h3>
-                <p>
-                  Aquí no encontrarás una versión construida para impresionar. Encontrarás partes de mi vida, mis intereses y mis experiencias, compartidas desde mi propia perspectiva y sin intentar aparentar ser alguien diferente.
-                </p>
-              </article>
-
-              <div class="reasons-stack" id="reasonsStack" data-anim="slide-right"></div>
-            </div>
+            <a
+              href="#contacto"
+              data-ext-link="tiktok"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-pill"
+              aria-label="TikTok de Diego (@shaminket_by_diego)"
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path
+                  d="M14 4v10.2a3.8 3.8 0 1 1-3-3.7V7.4a6.9 6.9 0 1 0 6 6.8V8.8a6.8 6.8 0 0 0 3.5 1V6.8A3.8 3.8 0 0 1 17 4h-3z"
+                  stroke="currentColor"
+                  stroke-width="1.9"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              <span>TikTok</span>
+              <span class="social-pill__handle">@shaminket_by_diego</span>
+            </a>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Transición por gravedad hacia la sección 4 -->
-    <div class="snow-divider drip-divider--to-dark" data-drip-fill="#0F1B42" aria-hidden="true"></div>
-
-    <!-- 4. LUGARES VISITADOS (Desplazamiento horizontal controlado por scroll vertical) -->
-    <section class="page-section page-section--places" id="recuerdos">
-      <div class="places-scroll-track" id="placesScrollTrack">
-        <div class="places-sticky-stage">
-          <div class="container">
-            <h2 class="sec-title places-title" data-anim="rise">Lugares visitados</h2>
-          </div>
-          <div class="places-viewport" id="placesViewport">
-            <div class="memory-reel" id="memoryReel" aria-label="Lugares visitados"></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Transición por gravedad hacia HASTA NUNCA 2026 -->
-    <div class="snow-divider drip-divider--to-silver" data-drip-fill="#09090E" aria-hidden="true"></div>
-
-    <!-- SECCIÓN INDEPENDIENTE: HASTA NUNCA 2026 (Banda plata sólida) -->
-    <section class="page-section page-section--silver-band" id="hasta-nunca-preview" aria-label="Hasta Nunca 2026">
-      <div class="container">
-        <a href="./2026/index.html#hasta-nunca" class="hn-feature hn-feature--on-silver" data-anim="rise" aria-label="Abrir Hasta Nunca 2026">
-          <span class="tape tape--purple tape--top-left" aria-hidden="true"></span>
-          <div class="hn-feature__copy">
-            <h3 class="hn-feature__title">HASTA NUNCA 2026</h3>
-          </div>
-          <div class="hn-feature__fan" aria-hidden="true">
-            <img src="./assets/Gelsy.png" alt="" class="hn-fan-img hn-fan-img--1" />
-            <img src="./assets/Yolo.png" alt="" class="hn-fan-img hn-fan-img--2" />
-            <img src="./assets/Luciana.png" alt="" class="hn-fan-img hn-fan-img--3" />
-          </div>
-        </a>
-      </div>
-    </section>
-
-    <!-- Transición por gravedad hacia la sección 5 -->
-    <div class="snow-divider drip-divider--to-purple" data-drip-fill="#D8DFEC" aria-hidden="true"></div>
-
-    <!-- 5. LA PERSONA DETRÁS DE ESTA HISTORIA (Secuencia sorpresa al hacer scroll) -->
-    <section class="page-section page-section--purple-band page-section--persona" id="persona">
-      <div class="persona-scroll-track" id="personaScrollTrack">
-        <div class="persona-sticky-stage">
-          <div class="container persona-shell">
-            <h2 class="sec-title persona-title" data-anim="rise">La persona detrás de esta historia</h2>
-            <div class="persona-stage" id="personaStage" aria-live="polite"></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Transición por gravedad hacia la sección 6 -->
-    <div class="snow-divider drip-divider--to-dark" data-drip-fill="#1F0D40" aria-hidden="true"></div>
-
-    <!-- 6. LIDERAR TAMBIÉN ES SABER ESCUCHAR (Corazones -> Flor -> Círculo central expandido) -->
-    <section class="page-section page-section--hearts" id="liderazgo" aria-label="Liderar también es saber escuchar">
-      <div class="hearts-scroll-track" id="heartsScrollTrack">
-        <div class="hearts-sticky-stage">
-          <div class="container hearts-shell">
-            <h2 class="sec-title hearts-heading" id="heartsHeading">Liderar también es saber escuchar.</h2>
-            <div class="hearts-stage" id="heartsStage" data-phase="solo" aria-live="polite">
-              <div class="hearts-petals" id="heartsPetals"></div>
-              <div class="flower-core" id="flowerCore">
-                <span class="flower-core__phrase">Liderar también es saber escuchar.</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Transición por gravedad hacia la sección 7 -->
-    <div class="snow-divider drip-divider--to-blue" data-drip-fill="#09090E" aria-hidden="true"></div>
-
-    <!-- 7. CUATRO COSAS CLARAS DESDE EL INICIO (Libro abierto que pasa de página con el scroll) -->
-    <section class="page-section page-section--blue-band page-section--book" id="cosas-claras">
-      <div class="book-scroll-track" id="bookScrollTrack">
-        <div class="book-sticky-stage">
-          <div class="container">
-            <h2 class="sec-title book-heading" data-anim="rise">Cuatro cosas claras desde el inicio</h2>
-            <div class="truth-book" id="truthsGrid" aria-label="Libro con cuatro cosas claras desde el inicio"></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Transición por gravedad hacia la sección 8 -->
-    <div class="snow-divider drip-divider--to-dark" data-drip-fill="#0F1B42" aria-hidden="true"></div>
-
-    <!-- 8. LO QUE OTROS DICEN DE MÍ (Foto + 2 testimonios + remate blanco sorpresa al scroll) -->
-    <section class="page-section page-section--voices" id="otras-voces">
-      <div class="voices-scroll-track" id="voicesScrollTrack">
-        <div class="voices-sticky-stage" id="voicesStage" data-voices-phase="1">
-          <div class="container voices-content">
-            <h2 class="sec-title voices-heading">Lo que otros dicen de mí</h2>
-
-            <div class="voices-layout">
-              <figure class="voices-photo-card">
-                <span class="tape tape--purple tape--top-left" aria-hidden="true"></span>
-                <div class="voices-photo-frame">
-                  <img
-                    src="./assets/Juan lombana.jpg"
-                    alt="Juan Lombana"
-                    class="voices-photo"
-                    loading="lazy"
-                  />
-                </div>
-              </figure>
-
-              <div class="voices-notes" id="voicesNotes"></div>
-            </div>
-          </div>
-
-          <div class="voices-whiteout" id="voicesWhiteout" aria-live="polite">
-            <p class="voices-punchline">«El resto me vale madres»</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Transición por gravedad hacia la sección 9 -->
-    <div class="snow-divider drip-divider--to-purple" data-drip-fill="#09090E" aria-hidden="true"></div>
-
-    <!-- 9. ENCUÉNTRAME MÁS ALLÁ DE AQUÍ (Redes sociales con scroll | Calendario fijo vivo) -->
-    <section class="page-section page-section--purple-band page-section--connect" id="conectar">
-      <div class="connect-scroll-track" id="connectScrollTrack">
-        <div class="connect-sticky-stage">
-          <div class="container">
-            <h2 class="sec-title connect-heading">Encuéntrame más allá de aquí</h2>
-
-            <div class="connect-split">
-              <!-- Columna izquierda: Redes sociales que se mueven con el scroll -->
-              <div class="social-stage" id="socialStage" aria-label="Redes sociales de Diego">
-                <!-- 1. WhatsApp -->
-                <a
-                  href="./whatsapp.html"
-                  class="social-app-card social-app-card--wa"
-                  data-social-index="0"
-                  data-social-state="active"
-                  aria-label="Abrir WhatsApp de Diego"
-                >
-                  <div class="app-icon-box app-icon-box--wa" aria-hidden="true">
-                    <svg viewBox="0 0 64 64" width="84" height="84" fill="none">
-                      <rect width="64" height="64" rx="16" fill="#25D366"/>
-                      <path
-                        d="M32 13C21.5 13 13 21.3 13 31.6C13 35.1 14 38.4 15.7 41.2L13.5 50.5L23.1 48.3C25.8 49.8 28.8 50.6 32 50.6C42.5 50.6 51 42.3 51 32C51 21.7 42.5 13 32 13ZM32 47.2C29.1 47.2 26.3 46.4 23.9 44.9L23.3 44.5L17.9 45.8L19.2 40.6L18.8 40C17.2 37.5 16.4 34.6 16.4 31.6C16.4 23.2 23.4 16.4 32 16.4C40.6 16.4 47.6 23.2 47.6 31.8C47.6 40.4 40.6 47.2 32 47.2Z"
-                        fill="#FFFFFF"
-                      />
-                      <path
-                        d="M40.7 36.2C40.2 36 37.9 34.8 37.5 34.7C37.1 34.5 36.8 34.5 36.5 34.9C36.2 35.4 35.4 36.4 35.1 36.7C34.8 37 34.6 37.1 34.1 36.8C33.6 36.6 32.1 36.1 30.3 34.5C28.9 33.2 27.9 31.7 27.7 31.2C27.4 30.7 27.7 30.5 27.9 30.2C28.1 30 28.4 29.6 28.6 29.4C28.8 29.1 28.9 28.9 29.1 28.6C29.2 28.3 29.2 28 29 27.8C28.9 27.5 27.9 25.2 27.5 24.3C27.1 23.4 26.7 23.5 26.4 23.5H25.5C25.2 23.5 24.7 23.6 24.2 24.1C23.8 24.6 22.5 25.8 22.5 28.1C22.5 30.4 24.2 32.6 24.4 32.9C24.7 33.2 27.8 38.1 32.6 40.1C33.8 40.6 34.7 40.9 35.4 41.1C36.6 41.5 37.6 41.4 38.5 41.3C39.4 41.2 41.4 40.1 41.8 39C42.2 37.9 42.2 37 42.1 36.8C41.9 36.6 41.2 36.4 40.7 36.2Z"
-                        fill="#FFFFFF"
-                      />
-                    </svg>
-                  </div>
-                  <span class="social-app-card__name">WhatsApp</span>
-                </a>
-
-                <!-- 2. Instagram -->
-                <a
-                  href="#conectar"
-                  data-social="instagram"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="social-app-card social-app-card--ig"
-                  data-social-index="1"
-                  data-social-state="upcoming"
-                  aria-label="Abrir Instagram de Diego (@shaminket2)"
-                >
-                  <div class="app-icon-box app-icon-box--ig" aria-hidden="true">
-                    <svg viewBox="0 0 64 64" width="84" height="84" fill="none">
-                      <rect width="64" height="64" rx="16" fill="#7A3DF2"/>
-                      <rect x="14" y="14" width="36" height="36" rx="10" stroke="#FFFFFF" stroke-width="4.2"/>
-                      <circle cx="32" cy="32" r="9" stroke="#FFFFFF" stroke-width="4.2"/>
-                      <circle cx="43.5" cy="20.5" r="2.7" fill="#FFFFFF"/>
-                    </svg>
-                  </div>
-                  <span class="social-app-card__name">Instagram</span>
-                </a>
-
-                <!-- 3. TikTok -->
-                <a
-                  href="#conectar"
-                  data-social="tiktok"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="social-app-card social-app-card--tt"
-                  data-social-index="2"
-                  data-social-state="upcoming"
-                  aria-label="Abrir TikTok de Diego (@shaminket_by_diego)"
-                >
-                  <div class="app-icon-box app-icon-box--tt" aria-hidden="true">
-                    <svg viewBox="0 0 64 64" width="84" height="84" fill="none">
-                      <rect width="64" height="64" rx="16" fill="#09090E"/>
-                      <path
-                        d="M37 14H42.5C43.1 19.1 46.2 22.8 51 23.6V29.3C47.5 29.2 44.6 28.1 42.3 26.4V38.6C42.3 45.6 36.8 50.8 29.7 50.8C22.8 50.8 17.4 45.4 17.4 38.6C17.4 31.7 23 26.3 30 26.3C30.8 26.3 31.6 26.4 32.3 26.6V32.5C31.6 32.2 30.8 32 30 32C26.4 32 23.4 34.9 23.4 38.5C23.4 42.1 26.4 45 30 45C33.8 45 36.6 42.1 36.6 38.3L37 14Z"
-                        fill="#FFFFFF"
-                      />
-                    </svg>
-                  </div>
-                  <span class="social-app-card__name">TikTok</span>
-                </a>
-              </div>
-
-              <!-- Columna derecha: Calendario vivo fijo hasta el último scroll -->
-              <div class="calendar-pin-col">
-                <a href="./calendar.html" class="live-cal-card" aria-label="Abrir mi calendario">
-                  <div class="live-cal-icon" aria-hidden="true">
-                    <div class="live-cal-icon__top">
-                      <span class="live-cal-icon__ring"></span>
-                      <span class="live-cal-icon__month" id="liveCalMonth">DIC</span>
-                      <span class="live-cal-icon__ring"></span>
-                    </div>
-                    <div class="live-cal-icon__body">
-                      <span class="live-cal-icon__weekday" id="liveCalWeekday">MIÉRCOLES</span>
-                      <strong class="live-cal-icon__day" id="liveCalDay">09</strong>
-                    </div>
-                  </div>
-                  <span class="live-cal-card__name">Calendario</span>
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 10. BUCLE PERSISTENTE CON SCROLL: PANTALLA BLANCA QUE RECUERDA CADA VUELTA -->
-    <section class="end-loop-track" id="endLoopTrack" aria-label="Fin del recorrido">
-      <div class="end-loop-stage">
-        <div class="end-loop-wipe" aria-hidden="true"></div>
-        <div class="end-loop-content" aria-live="polite">
-          <h2 class="end-loop-title" id="endLoopTitle">
-            Llegaste al final, pero te aseguro que no la exploraste completa.
-          </h2>
-          <p class="end-loop-sub" id="endLoopSub">Échale un segundo vistazo.</p>
         </div>
       </div>
     </section>
   </main>
 
-  <script src="./js/content.js" defer></script>
-  <script src="./js/loop-messages.js" defer></script>
-  <script src="./js/interactions.js" defer></script>
-  <script src="./js/whatsapp.js" defer></script>
-  <script src="./js/arbol-fab.js" data-arbol-href="./arbol2026/" defer></script>
+  <!-- Pie de página unificado del ecosistema -->
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div class="site-footer__brand">
+        <a href="./index.html" class="brand">
+          <span class="brand__mark" aria-hidden="true">D</span>
+          <span>Diego Periañez Hernández</span>
+        </a>
+        <div class="site-footer__seal">
+          Fundador de <a href="#proyectos" data-ext-link="shamynket" target="_blank" rel="noopener noreferrer">El Ecosistema ShaMynKet</a>
+        </div>
+        <p class="site-footer__copy">© <span id="footerYear">2026</span> Diego Periañez Hernández. Todos los derechos reservados.</p>
+      </div>
+
+      <nav class="site-footer__links" aria-label="Enlaces legales y ecosistema">
+        <a href="./legal/privacidad.html">Privacidad</a>
+        <a href="./legal/terminos.html">Términos</a>
+        <a href="#proyectos" data-ext-link="shamynket" target="_blank" rel="noopener noreferrer">shaminket.com</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="./config/site-config.js" defer></script>
+  <script src="./js/pro.js" defer></script>
 </body>
 </html>
